@@ -1,7 +1,7 @@
 import express from 'express';
 import multer from 'multer';
 import { fileURLToPath } from 'url';
-import { dirname, join } from 'path';
+import { basename, dirname, extname, join } from 'path';
 import fs from 'fs';
 import cookieParser from 'cookie-parser';
 import { logVisitor, getAnalyticsStats } from './analytics.js';
@@ -13,6 +13,37 @@ const __dirname = dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const IS_PROD = process.env.NODE_ENV === 'production';
+
+// Behind Caddy there is exactly one proxy hop. Without this, req.ip is
+// 127.0.0.1 for every visitor, so the login lockout and the IP blacklist
+// would key on the proxy and block everybody at once.
+app.set('trust proxy', 1);
+
+// Baseline security headers. CSP allows Google Fonts (used by index.html)
+// and nothing else external; scripts are same-origin only.
+app.use((req, res, next) => {
+    const csp = [
+        "default-src 'self'",
+        "base-uri 'self'",
+        "object-src 'none'",
+        "frame-ancestors 'none'",
+        "img-src 'self' data: https:",
+        "script-src 'self'",
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+        "font-src 'self' https://fonts.gstatic.com",
+        "connect-src 'self'",
+        "form-action 'self'"
+    ];
+    if (IS_PROD) csp.push('upgrade-insecure-requests');
+    res.setHeader('Content-Security-Policy', csp.join('; '));
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=()');
+    if (IS_PROD) res.setHeader('Strict-Transport-Security', 'max-age=15552000');
+    next();
+});
 
 // Use persistent disk if available (production), otherwise local directory (development)
 const isPersistentDiskAvailable = fs.existsSync('/data');
@@ -48,35 +79,53 @@ app.use((req, res, next) => {
 // Cookie parser middleware
 app.use(cookieParser());
 
-// Configure multer
+// Uploads: never trust the client filename (the old code used it verbatim,
+// which allowed path traversal and HTML/SVG stored XSS served same-origin).
+// Only allow raster images and PDFs; SVG is excluded because it can carry script.
+const ALLOWED_UPLOAD_TYPES = new Map([
+    ['image/jpeg', '.jpg'],
+    ['image/jpg', '.jpg'],
+    ['image/png', '.png'],
+    ['image/webp', '.webp'],
+    ['image/gif', '.gif'],
+    ['application/pdf', '.pdf']
+]);
+
+function safeUploadName(original) {
+    const ext = extname(original).toLowerCase();
+    const base = basename(original, ext)
+        .toLowerCase()
+        .replace(/[^a-z0-9._-]+/g, '-')
+        .replace(/^[-.]+|[-.]+$/g, '')
+        .slice(0, 60) || 'file';
+    return `${Date.now()}-${base}${ext}`;
+}
+
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
         cb(null, uploadsDir);
     },
     filename: (req, file, cb) => {
-        const filename = req.query.filename || file.originalname;
-        console.log('Multer saving file as:', filename);
-        cb(null, filename);
+        cb(null, safeUploadName(file.originalname));
     }
 });
 
 const upload = multer({
     storage,
-    limits: { fileSize: 50 * 1024 * 1024 }
+    limits: { fileSize: 50 * 1024 * 1024 },
+    fileFilter: (req, file, cb) => {
+        const ext = extname(file.originalname).toLowerCase();
+        if (ALLOWED_UPLOAD_TYPES.get(file.mimetype) !== ext) {
+            return cb(new Error('Unsupported file type'));
+        }
+        cb(null, true);
+    }
 });
 
 // --- API ROUTES (Strictly before static files) ---
 
-// Debug endpoint to verify deployment
-app.get('/api/debug', (req, res) => {
-    res.json({
-        message: 'Server is running with latest code',
-        timestamp: new Date().toISOString(),
-        uploadsDir,
-        nodeVersion: process.version,
-        env: process.env.NODE_ENV
-    });
-});
+// (The old unauthenticated /api/debug endpoint, which exposed uploadsDir,
+// nodeVersion and the environment, has been removed.)
 
 // Upload Endpoint (protected)
 app.post('/api/upload', requireAuth, (req, res, next) => {
@@ -89,8 +138,8 @@ app.post('/api/upload', requireAuth, (req, res, next) => {
 
     uploadSingle(req, res, (err) => {
         if (err) {
-            console.error('Multer upload error:', err);
-            return res.status(500).json({ error: 'Upload middleware failed: ' + err.message });
+            console.error('Multer upload error:', err.message);
+            return res.status(400).json({ error: err.message || 'Upload failed' });
         }
 
         if (!req.file) {
@@ -108,14 +157,20 @@ app.post('/api/upload', requireAuth, (req, res, next) => {
 // Save Content Endpoint (protected)
 app.post('/api/save-content', requireAuth, express.json({ limit: '50mb' }), (req, res) => {
     console.log('Save content request received');
-    // Save to persistent disk location
+    // Save to persistent disk location. Write to a temp file and rename so a
+    // failed/partial write can never truncate the live content, and keep the
+    // previous version as content.json.bak.
     const contentPath = join(dataDir, 'content.json');
+    const tmpPath = `${contentPath}.tmp`;
     try {
-        fs.writeFileSync(contentPath, JSON.stringify(req.body, null, 2));
+        if (fs.existsSync(contentPath)) fs.copyFileSync(contentPath, `${contentPath}.bak`);
+        fs.writeFileSync(tmpPath, JSON.stringify(req.body, null, 2));
+        fs.renameSync(tmpPath, contentPath);
         console.log('Content saved successfully to:', contentPath);
         res.json({ success: true });
     } catch (error) {
         console.error('Error saving content:', error);
+        try { if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath); } catch (_) {}
         res.status(500).json({ error: 'Failed to save content' });
     }
 });
@@ -281,10 +336,15 @@ app.all('/api/*', (req, res) => {
 
 // --- STATIC FILES AFTER API ---
 // Serve uploads directory (persistent across builds)
-app.use('/uploads', express.static(uploadsDir));
+app.use('/uploads', express.static(uploadsDir, {
+    setHeaders: (res) => {
+        res.setHeader('X-Content-Type-Options', 'nosniff');
+        res.setHeader('Content-Security-Policy', "default-src 'none'");
+    }
+}));
 
 // Serve built app
-app.use(express.static('dist'));
+app.use(express.static(join(__dirname, 'dist')));
 
 // SPA Fallback
 app.get('*', (req, res) => {

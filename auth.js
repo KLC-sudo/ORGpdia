@@ -9,9 +9,30 @@ const dataDir = isPersistentDiskAvailable ? '/data' : process.cwd();
 const loginAttemptsFile = join(dataDir, 'login-attempts.json');
 
 // Environment variables
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123'; // Change in production!
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
+const ADMIN_PASSWORD_HASH = process.env.ADMIN_PASSWORD_HASH || '';
 const JWT_SECRET = process.env.JWT_SECRET || 'pdia-secret-key-change-in-production';
 const SESSION_TIMEOUT = parseInt(process.env.SESSION_TIMEOUT || '1800000'); // 30 minutes
+
+// Fail fast in production rather than silently accepting the shipped defaults.
+if (process.env.NODE_ENV === 'production') {
+    const problems = [];
+    if (!ADMIN_PASSWORD_HASH && !ADMIN_PASSWORD) {
+        problems.push('ADMIN_PASSWORD or ADMIN_PASSWORD_HASH is unset');
+    }
+    if (!ADMIN_PASSWORD_HASH && ADMIN_PASSWORD === 'admin123') {
+        problems.push('ADMIN_PASSWORD is the default');
+    }
+    if (!process.env.JWT_SECRET || process.env.JWT_SECRET === 'pdia-secret-key-change-in-production') {
+        problems.push('JWT_SECRET is unset or the default');
+    }
+    if (!process.env.EMERGENCY_UNLOCK_SECRET || process.env.EMERGENCY_UNLOCK_SECRET === 'pdia-emergency-2026') {
+        problems.push('EMERGENCY_UNLOCK_SECRET is unset or the default');
+    }
+    if (problems.length) {
+        throw new Error('Refusing to start with insecure configuration: ' + problems.join('; '));
+    }
+}
 
 // Rate limiting config
 const MAX_ATTEMPTS = 5;
@@ -106,10 +127,12 @@ export function clearLoginAttempts(ip) {
     saveLoginAttempts(data);
 }
 
-// Verify password
+// Verify password. Prefer a bcrypt hash (ADMIN_PASSWORD_HASH); fall back to a
+// plaintext ADMIN_PASSWORD only for local development.
 export async function verifyPassword(password) {
-    // In production, hash the password. For now, direct comparison
-    // You can pre-hash the ADMIN_PASSWORD if needed
+    if (ADMIN_PASSWORD_HASH) {
+        return bcrypt.compare(password, ADMIN_PASSWORD_HASH);
+    }
     return password === ADMIN_PASSWORD;
 }
 
