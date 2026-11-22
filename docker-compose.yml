@@ -1,0 +1,12 @@
+services:
+  pdia:
+    build: .
+    image: pdia-site:latest
+    container_name: pdia-app
+    restart: unless-stopped
+    env_file: .env.production
+    ports:
+      # Loopback only — Caddy terminates TLS and proxies here.
+      - "127.0.0.1:3200:3000"
+    volumes:
+      - /opt/pdia-data:/data
