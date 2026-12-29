@@ -1,22 +1,196 @@
 @import "tailwindcss";
 
 @theme {
-  --color-pdi-red: #C8102E;
-  --color-pdi-dark-blue: #1a202c;
-  --color-pdi-gray: #4a5568;
-  --color-pdi-light-gray: #f7fafc;
-  
-  --font-sans: "Inter", ui-sans-serif, sans-serif;
+  /* ─── Brand Colors (Material 3 based) ─────────────────────────────── */
+  --color-pdi-primary: #C8102E;
+  --color-pdi-on-primary: #FFFFFF;
+  --color-pdi-primary-container: #C8102E;
+  --color-pdi-on-primary-container: #FFFFFF;
+  --color-pdi-secondary: #A5393C;
+  --color-pdi-on-secondary: #FFFFFF;
+  --color-pdi-secondary-container: #FE7B7C;
+  --color-pdi-on-secondary-container: #73121B;
 
+  /* Surfaces */
+  --color-pdi-surface: #F8F9FF;
+  --color-pdi-on-surface: #0B1C30;
+  --color-pdi-surface-dim: #CBDBF5;
+  --color-pdi-surface-bright: #F8F9FF;
+  --color-pdi-surface-container-lowest: #FFFFFF;
+  --color-pdi-surface-container-low: #EFF4FF;
+  --color-pdi-surface-container: #E5EEFF;
+  --color-pdi-surface-container-high: #DCE9FF;
+  --color-pdi-surface-container-highest: #D3E4FE;
+  --color-pdi-on-surface-variant: #5C403F;
+  --color-pdi-surface-variant: #FFDAD8;
+  --color-pdi-outline: #906F6E;
+  --color-pdi-outline-variant: #E5BDBB;
+
+  /* Legacy aliases for backward compat */
+  --color-pdi-red: #C8102E;
+  --color-pdi-dark-blue: #0B1C30;
+  --color-pdi-gray: #5C403F;
+  --color-pdi-light-gray: #F8F9FF;
+
+  /* ─── Typography ──────────────────────────────────────────────────── */
+  --font-display: "Red Hat Text", sans-serif;
+  --font-headline: "Red Hat Text", sans-serif;
+  --font-title: "Red Hat Text", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-sans: "Instrument Sans", "Inter", ui-sans-serif, sans-serif;
+
+  /* Display */
+  --text-display-lg: 52px;
+  --text-display-lg--line-height: 58px;
+  --text-display-lg--letter-spacing: -1px;
+  --text-display-lg--font-weight: 700;
+  --text-display-md: 40px;
+  --text-display-md--line-height: 46px;
+  --text-display-md--letter-spacing: -0.5px;
+  --text-display-md--font-weight: 700;
+
+  /* Headline */
+  --text-headline-lg: 32px;
+  --text-headline-lg--line-height: 38px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 30px;
+  --text-headline-md--letter-spacing: -0.15px;
+  --text-headline-md--font-weight: 700;
+
+  /* Title */
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 26px;
+  --text-title-lg--font-weight: 600;
+  --text-title-md: 18px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--font-weight: 600;
+
+  /* Body */
+  --text-body-lg: 17px;
+  --text-body-lg--line-height: 26px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 15px;
+  --text-body-md--line-height: 23px;
+  --text-body-md--font-weight: 400;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 19px;
+  --text-body-sm--letter-spacing: 0.1px;
+
+  /* Label */
+  --text-label-lg: 15px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 600;
+  --text-label-md: 13px;
+  --text-label-md--line-height: 18px;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--font-weight: 600;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.25px;
+  --text-label-sm--font-weight: 500;
+
+  /* ─── Spacing Tokens ──────────────────────────────────────────────── */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 24px;
+
+  /* ─── Border Radius ───────────────────────────────────────────────── */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* ─── Animations ──────────────────────────────────────────────────── */
   --animate-slide-progress: slide-progress 5s linear forwards;
+  --animate-float-slow: float-slow 7s ease-in-out infinite;
+  --animate-float-reverse: float-reverse 8s ease-in-out infinite;
+  --animate-pulse-gentle: pulse-gentle 4.5s ease-in-out infinite;
+  --animate-orbit-slow: orbit-slow 28s linear infinite;
+  --animate-strategic-pulse: strategic-pulse 3.6s ease-in-out infinite;
+  --animate-strategic-ripple: strategic-ripple 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 
   @keyframes slide-progress {
     from { width: 0%; }
     to { width: 100%; }
   }
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-14px) rotate(3deg); }
+  }
+  @keyframes float-reverse {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(12px) rotate(-3deg); }
+  }
+  @keyframes pulse-gentle {
+    0%, 100% { transform: scale(1); opacity: 0.45; }
+    50% { transform: scale(1.06); opacity: 0.75; }
+  }
+  @keyframes orbit-slow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  @keyframes strategic-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.055); }
+  }
+  @keyframes strategic-ripple {
+    0% { transform: scale(0.55); opacity: 0.42; }
+    70% { opacity: 0.14; }
+    100% { transform: scale(2.15); opacity: 0; }
+  }
 }
 
-/* Ensure smooth scrolling globally */
+/* ─── Global Styles ────────────────────────────────────────────────── */
 html {
   scroll-behavior: smooth;
+}
+
+/* Hero transition layers */
+.hero-slide-layer {
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), visibility 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-bg-layer {
+  transition: opacity 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* About parallax geometry */
+.about-geo-layer {
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms ease;
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+/* Blog modal transitions */
+.blog-modal-root {
+  transition: opacity 360ms cubic-bezier(0.22, 1, 0.36, 1), visibility 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.blog-modal-panel {
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide-layer,
+  .hero-bg-layer,
+  .about-geo-layer,
+  .blog-modal-root,
+  .blog-modal-panel,
+  .anim-float-slow,
+  .anim-float-reverse,
+  .anim-pulse-gentle,
+  .anim-orbit-slow,
+  .anim-strategic-pulse,
+  .anim-strategic-ripple {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
 }

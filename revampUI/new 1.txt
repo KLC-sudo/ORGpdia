@@ -1,0 +1,968 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDIA — Refined Classic Variation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#9E001F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C8102E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#A5393C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE7B7C',
+        'light-on-secondary-container': '#73121B',
+        'light-tertiary': '#005468',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006E87',
+        'light-on-tertiary-container': '#B6EBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#FFDAD8',
+        'light-on-surface-variant': '#5C403F',
+        'light-outline': '#906F6E',
+        'light-outline-variant': '#E5BDBB',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#FFB3B1',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB3B1',
+        'dark-on-primary': '#680011',
+        'dark-primary-container': '#C8102E',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFB3B1',
+        'dark-on-secondary': '#660613',
+        'dark-secondary-container': '#882329',
+        'dark-on-secondary-container': '#FF9E9C',
+        'dark-tertiary': '#82D1ED',
+        'dark-on-tertiary': '#003543',
+        'dark-tertiary-container': '#006E87',
+        'dark-on-tertiary-container': '#B6EBFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#5C403F',
+        'dark-on-surface-variant': '#E5BDBB',
+        'dark-outline': '#AC8887',
+        'dark-outline-variant': '#5C403F',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#BF0229',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(3deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(12px) rotate(-3deg); }
+    }
+    @keyframes pulseGentle {
+      0%, 100% { transform: scale(1); opacity: 0.45; }
+      50% { transform: scale(1.06); opacity: 0.75; }
+    }
+    @keyframes orbitSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .anim-float-slow { animation: floatSlow 7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .anim-float-reverse { animation: floatReverse 8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .anim-pulse-gentle { animation: pulseGentle 4.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .anim-orbit-slow { animation: orbitSlow 28s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .hero-slide-layer {
+      transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), visibility 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-bg-layer {
+      transition: opacity 750ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .about-geo-layer {
+      transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms ease;
+      transform-box: fill-box;
+      transform-origin: center;
+      will-change: transform, opacity;
+    }
+    .about-geo-accent {
+      transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    #about:hover .about-geo-accent-cw {
+      transform: rotate(18deg) scale(1.08);
+      opacity: 0.42;
+    }
+    #about:hover .about-geo-accent-ccw {
+      transform: rotate(-16deg) scale(1.06);
+      opacity: 0.38;
+    }
+    @keyframes strategicPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.055); }
+    }
+    @keyframes strategicRipple {
+      0% { transform: scale(0.55); opacity: 0.42; }
+      70% { opacity: 0.14; }
+      100% { transform: scale(2.15); opacity: 0; }
+    }
+    .anim-strategic-pulse {
+      animation: strategicPulse 3.6s ease-in-out infinite;
+    }
+    .anim-strategic-ripple {
+      animation: strategicRipple 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .blog-modal-root {
+      transition: opacity 360ms cubic-bezier(0.22, 1, 0.36, 1), visibility 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .blog-modal-panel {
+      transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-float-slow, .anim-float-reverse, .anim-pulse-gentle, .anim-orbit-slow, .hero-slide-layer, .hero-bg-layer, .about-geo-layer, .about-geo-accent, .anim-strategic-pulse, .anim-strategic-ripple, .blog-modal-root, .blog-modal-panel {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header with animated crimson slider progress line -->
+    <header class="bg-light-surface-container-lowest sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="#top" class="inline-flex items-baseline gap-0.5 font-display text-headline-md tracking-tight">
+          <span class="text-light-on-surface" data-design-text-token="headline-md">P</span><span class="text-light-primary-container italic" data-design-text-token="headline-md">DiA</span>
+        </a>
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+          <a href="#about" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">About</a>
+          
+          <a href="#insights" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Blog</a>
+          <a href="#partners" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Contact</a>
+        </nav>
+      </div>
+      <div class="h-1 w-full bg-light-outline-variant/25 overflow-hidden" aria-hidden="true">
+        <div id="hero-progress-bar" class="h-full w-full bg-light-primary-container origin-left" style="transform: scaleX(1); transition: transform 5000ms linear;"></div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Rolling 3-Pillar Hero with Subject-Specific Animating Vector Backgrounds -->
+      <section id="rolling-hero" class="bg-light-surface-container-lowest border-b border-light-outline-variant/40 relative overflow-hidden">
+
+        <!-- Vector Background 1: Teacher Training & Capacity Development (Knowledge Networks & Open Books) -->
+        <div data-hero-bg="0" class="hero-bg-layer absolute inset-0 pointer-events-none overflow-hidden opacity-100">
+          <svg class="w-full h-full" viewBox="0 0 1280 520" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g class="anim-orbit-slow" opacity="0.22">
+              <circle cx="190" cy="260" r="140" stroke="#C8102E" stroke-width="1.5" stroke-dasharray="8 8"></circle>
+              <circle cx="190" cy="260" r="95" stroke="#E5BDBB" stroke-width="1.5"></circle>
+            </g>
+            <g class="anim-float-slow" opacity="0.28">
+              <circle cx="190" cy="120" r="8" fill="#C8102E"></circle>
+              <circle cx="310" cy="210" r="6" fill="#9E001F"></circle>
+              <circle cx="110" cy="340" r="10" stroke="#C8102E" stroke-width="2" fill="#FFDAD8"></circle>
+              <path d="M190 120 L310 210 L110 340 Z" stroke="#C8102E" stroke-width="1.5" stroke-dasharray="4 4"></path>
+            </g>
+            <g class="anim-float-reverse" opacity="0.25">
+              <path d="M980 140 C1020 120, 1060 120, 1090 145 L1090 250 C1060 230, 1020 230, 980 250 Z" stroke="#C8102E" stroke-width="2" fill="#FFDAD8" fill-opacity="0.35"></path>
+              <path d="M1090 145 C1120 120, 1160 120, 1200 140 L1200 250 C1160 230, 1120 230, 1090 250 Z" stroke="#C8102E" stroke-width="2" fill="#FFDAD8" fill-opacity="0.2"></path>
+              <circle cx="1090" cy="105" r="16" stroke="#9E001F" stroke-width="2"></circle>
+            </g>
+            <g class="anim-pulse-gentle" opacity="0.2">
+              <circle cx="1040" cy="370" r="56" stroke="#C8102E" stroke-width="1.5"></circle>
+              <circle cx="1130" cy="390" r="34" stroke="#E5BDBB" stroke-width="2"></circle>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Vector Background 2: Early Childhood Development (Playful Building Blocks & Sprouting Arcs) -->
+        <div data-hero-bg="1" class="hero-bg-layer absolute inset-0 pointer-events-none overflow-hidden opacity-0">
+          <svg class="w-full h-full" viewBox="0 0 1280 520" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g class="anim-float-slow" opacity="0.26">
+              <rect x="110" y="130" width="68" height="68" rx="14" stroke="#C8102E" stroke-width="2" fill="#FFDAD8" fill-opacity="0.35"></rect>
+              <rect x="195" y="185" width="54" height="54" rx="12" stroke="#9E001F" stroke-width="2"></rect>
+              <circle cx="155" cy="275" r="32" stroke="#C8102E" stroke-width="2" stroke-dasharray="6 6"></circle>
+            </g>
+            <g class="anim-float-reverse" opacity="0.26">
+              <path d="M1010 350 C1010 260, 1080 220, 1090 150 C1100 220, 1170 260, 1170 350" stroke="#C8102E" stroke-width="2" fill="none"></path>
+              <path d="M1090 280 C1050 250, 1010 245, 990 215 C1030 215, 1065 235, 1090 280 Z" stroke="#C8102E" stroke-width="1.5" fill="#FFDAD8" fill-opacity="0.4"></path>
+              <path d="M1090 245 C1130 215, 1170 210, 1190 180 C1150 180, 1115 200, 1090 245 Z" stroke="#9E001F" stroke-width="1.5" fill="#FFDAD8" fill-opacity="0.3"></path>
+            </g>
+            <g class="anim-pulse-gentle" opacity="0.24">
+              <circle cx="260" cy="360" r="46" stroke="#E5BDBB" stroke-width="2"></circle>
+              <circle cx="960" cy="140" r="24" stroke="#C8102E" stroke-width="1.5"></circle>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Vector Background 3: Maternal Health (Nurturing Concentric Embraces & Pulse Wave) -->
+        <div data-hero-bg="2" class="hero-bg-layer absolute inset-0 pointer-events-none overflow-hidden opacity-0">
+          <svg class="w-full h-full" viewBox="0 0 1280 520" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g class="anim-pulse-gentle" opacity="0.25">
+              <circle cx="200" cy="250" r="120" stroke="#C8102E" stroke-width="1.5"></circle>
+              <circle cx="200" cy="250" r="82" stroke="#E5BDBB" stroke-width="2"></circle>
+              <circle cx="200" cy="250" r="44" fill="#FFDAD8" fill-opacity="0.5" stroke="#C8102E" stroke-width="1.5"></circle>
+            </g>
+            <g class="anim-float-slow" opacity="0.28">
+              <path d="M60 390 L220 390 L245 350 L275 425 L305 325 L335 410 L360 390 L500 390" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </g>
+            <g class="anim-float-reverse" opacity="0.26">
+              <path d="M1020 330 C980 260, 1020 160, 1100 150 C1180 140, 1220 230, 1170 310 C1140 355, 1070 365, 1020 330 Z" stroke="#C8102E" stroke-width="2" fill="#FFDAD8" fill-opacity="0.3"></path>
+              <circle cx="1100" cy="235" r="36" stroke="#9E001F" stroke-width="2"></circle>
+              <circle cx="1005" cy="145" r="14" stroke="#C8102E" stroke-width="1.5"></circle>
+            </g>
+          </svg>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-page-margin py-20 relative z-10 flex flex-col items-center text-center gap-gutter-lg">
+          <!-- Uniform-Height Grid Stack for All 3 Hero Topics -->
+          <div class="grid w-full items-center">
+            <!-- Slide 1 Content -->
+            <div data-hero-slide="0" class="hero-slide-layer col-start-1 row-start-1 flex flex-col items-center justify-center gap-gutter-md opacity-100 visible" aria-hidden="false">
+              <!-- COMPONENT: typography-display -->
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-light-primary-container text-balance">Teacher Training &amp; Capacity Development</h1>
+              <p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty" data-design-text-token="body-lg">
+                Equipping educators, school leaders, and policy stakeholders with continuous professional development, learner-centred pedagogy, and sustainable systems support.
+              </p>
+            </div>
+
+            <!-- Slide 2 Content -->
+            <div data-hero-slide="1" class="hero-slide-layer col-start-1 row-start-1 flex flex-col items-center justify-center gap-gutter-md opacity-0 invisible pointer-events-none" aria-hidden="true">
+              <h2 data-design-text-token="display-lg" class="font-display text-display-lg text-light-primary-container text-balance">Early Childhood Development</h2>
+              <p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty" data-design-text-token="body-lg">
+                Advancing inclusive, play-based early years curricula, caregiver engagement, and nurturing learning environments that build lifelong foundations.
+              </p>
+            </div>
+
+            <!-- Slide 3 Content -->
+            <div data-hero-slide="2" class="hero-slide-layer col-start-1 row-start-1 flex flex-col items-center justify-center gap-gutter-md opacity-0 invisible pointer-events-none" aria-hidden="true">
+              <h2 data-design-text-token="display-lg" class="font-display text-display-lg text-light-primary-container text-balance">Maternal Health</h2>
+              <p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty" data-design-text-token="body-lg">
+                Strengthening community maternal health literacy, frontline health worker capacity, and evidence-led advocacy for safe, equitable maternal care.
+              </p>
+            </div>
+          </div>
+
+          <!-- Primary CTA + Subtle Easing Indicator Controls -->
+          <div class="flex flex-col items-center gap-gutter-lg pt-gutter-xs">
+            <!-- COMPONENT: button-primary -->
+            <a href="#what-we-do" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-light-primary-container text-light-on-primary-container px-gutter-xl py-gutter-sm font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span data-design-text-token="label-lg">Learn More</span>
+            </a>
+
+            <div role="tablist" aria-label="Highlight focus areas" class="flex items-center justify-center gap-gutter-sm">
+              <button type="button" role="tab" aria-selected="true" aria-label="Teacher Training and Capacity Development" data-hero-tab="0" class="w-8 h-2 rounded-full transition-[transform,opacity,background-color] duration-500 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary bg-light-primary-container opacity-100 scale-x-100"></button>
+              <button type="button" role="tab" aria-selected="false" aria-label="Early Childhood Development" data-hero-tab="1" class="w-8 h-2 rounded-full transition-[transform,opacity,background-color] duration-500 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary bg-light-outline-variant opacity-55 scale-x-50 hover:opacity-85"></button>
+              <button type="button" role="tab" aria-selected="false" aria-label="Maternal Health" data-hero-tab="2" class="w-8 h-2 rounded-full transition-[transform,opacity,background-color] duration-500 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary bg-light-outline-variant opacity-55 scale-x-50 hover:opacity-85"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About PDIA (Centered Stacked Cards with Hover-Sensitive Geometric Background) -->
+      <section id="about" class="relative overflow-hidden">
+        <!-- Geometric Background Layer -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+          <svg class="w-full h-full" viewBox="0 0 1280 760" fill="none" preserveAspectRatio="xMidYMid slice">
+            <!-- Top-left interlocking diamonds & orbital ring -->
+            <g data-about-geo data-depth="22" data-rotate="6" class="about-geo-layer" style="transform: translate3d(0px, 0px, 0px) rotate(0deg) scale(1);">
+              <g class="about-geo-accent about-geo-accent-cw" opacity="0.24">
+                <rect x="76" y="76" width="108" height="108" rx="12" transform="rotate(45 130 130)" stroke="#C8102E" stroke-width="1.75" fill="#FFDAD8" fill-opacity="0.25"></rect>
+                <rect x="98" y="98" width="64" height="64" rx="8" transform="rotate(45 130 130)" stroke="#9E001F" stroke-width="1.5"></rect>
+                <circle cx="130" cy="130" r="96" stroke="#E5BDBB" stroke-width="1.5" stroke-dasharray="6 6"></circle>
+              </g>
+            </g>
+
+            <!-- Top-right isometric hexagon & geometric lattice -->
+            <g data-about-geo data-depth="-26" data-rotate="-8" class="about-geo-layer" style="transform: translate3d(0px, 0px, 0px) rotate(0deg) scale(1);">
+              <g class="about-geo-accent about-geo-accent-ccw" opacity="0.22">
+                <polygon points="1130,68 1196,106 1196,182 1130,220 1064,182 1064,106" stroke="#C8102E" stroke-width="1.75" fill="#FFDAD8" fill-opacity="0.2"></polygon>
+                <polygon points="1130,96 1172,120 1172,168 1130,192 1088,168 1088,120" stroke="#9E001F" stroke-width="1.5"></polygon>
+                <line x1="1130" y1="68" x2="1130" y2="220" stroke="#E5BDBB" stroke-width="1.25"></line>
+                <line x1="1064" y1="106" x2="1196" y2="182" stroke="#E5BDBB" stroke-width="1.25"></line>
+                <line x1="1196" y1="106" x2="1064" y2="182" stroke="#E5BDBB" stroke-width="1.25"></line>
+              </g>
+            </g>
+
+            <!-- Bottom-left stepped geometric blocks & diagonal rule -->
+            <g data-about-geo data-depth="18" data-rotate="-5" class="about-geo-layer" style="transform: translate3d(0px, 0px, 0px) rotate(0deg) scale(1);">
+              <g class="about-geo-accent about-geo-accent-ccw" opacity="0.22">
+                <rect x="64" y="510" width="76" height="76" rx="10" stroke="#C8102E" stroke-width="1.75"></rect>
+                <rect x="116" y="562" width="76" height="76" rx="10" stroke="#9E001F" stroke-width="1.5" fill="#FFDAD8" fill-opacity="0.28"></rect>
+                <polygon points="78,668 128,596 178,668" stroke="#C8102E" stroke-width="1.5" fill="none"></polygon>
+                <circle cx="212" cy="534" r="10" stroke="#C8102E" stroke-width="1.75"></circle>
+              </g>
+            </g>
+
+            <!-- Bottom-right concentric arcs & precision compass lines -->
+            <g data-about-geo data-depth="-20" data-rotate="7" class="about-geo-layer" style="transform: translate3d(0px, 0px, 0px) rotate(0deg) scale(1);">
+              <g class="about-geo-accent about-geo-accent-cw" opacity="0.24">
+                <circle cx="1145" cy="590" r="104" stroke="#E5BDBB" stroke-width="1.75" stroke-dasharray="8 6"></circle>
+                <circle cx="1145" cy="590" r="68" stroke="#C8102E" stroke-width="1.75" fill="#FFDAD8" fill-opacity="0.2"></circle>
+                <circle cx="1145" cy="590" r="28" stroke="#9E001F" stroke-width="1.5"></circle>
+                <line x1="1025" y1="590" x2="1265" y2="590" stroke="#E5BDBB" stroke-width="1.25"></line>
+                <line x1="1145" y1="470" x2="1145" y2="710" stroke="#E5BDBB" stroke-width="1.25"></line>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl relative z-10">
+          <div class="text-center flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">About PDIA</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">Advancing quality, relevance, and equity in learning.</p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-lg">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg p-gutter-xl shadow-sm border border-light-outline-variant/40 flex flex-col gap-gutter-md">
+              <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Who We Are</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                PDIA Ltd is a leading education-focused consultancy firm committed to advancing quality, relevance, and equity in learning. We specialize in education system strengthening through evidence-based solutions in curriculum design, teacher training, ICT integration, and capacity building for key education stakeholders. And advocacy for integration of evidence-based innovations into national policy frameworks. With a team of experienced educators, policy experts, curriculum specialists, digital learning experts and instruction and pedagogy experts, we partner with governments, NGOs, schools, and development organizations to transform education.
+              </p>
+            </article>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg p-gutter-xl shadow-sm border border-light-outline-variant/40 flex flex-col gap-gutter-md h-full">
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Our Mission</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  To deliver innovative, inclusive, and sustainable education solutions that empower educators, learners, and communities to thrive in a dynamic and digital world.
+                </p>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg p-gutter-xl shadow-sm border border-light-outline-variant/40 flex flex-col gap-gutter-md h-full">
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Our Vision</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  To be a trusted partner in redefining education through locally relevant, globally informed, and technology-enhanced solutions.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- What We Do (3 Core Pillars) -->
+      <section id="what-we-do" class="bg-light-surface-container-lowest border-y border-light-outline-variant/40">
+        <div class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+          <div class="text-center flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">What We Do</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">Delivering evidence-based solutions across education and community health.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group relative overflow-hidden bg-light-surface rounded-lg p-gutter-xl border border-light-outline-variant/40 flex flex-col gap-gutter-md h-full transition-[transform,box-shadow,border-color,background-color] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-md hover:border-light-primary-container/45 hover:bg-light-surface-container-lowest motion-reduce:hover:translate-y-0">
+              <span aria-hidden="true" class="absolute inset-x-0 top-0 h-1 bg-light-primary-container origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out motion-reduce:transition-none"></span>
+              <div class="w-12 h-12 rounded-md bg-light-surface-variant flex items-center justify-center text-light-primary-container shrink-0 transition-[transform,background-color,color] duration-300 ease-out group-hover:bg-light-primary-container group-hover:text-light-on-primary-container group-hover:scale-105 motion-reduce:group-hover:scale-100">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">school</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface text-balance transition-colors duration-300 ease-out group-hover:text-light-primary-container" data-design-text-token="title-lg">Teacher Training &amp; Capacity Development</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                We design continuous professional development (CPD) programs and coaching systems that strengthen pedagogical mastery, school leadership, and stakeholder capacity across education ecosystems.
+              </p>
+              <svg aria-hidden="true" viewBox="0 0 96 96" fill="none" class="w-24 h-24 absolute -bottom-4 -right-4 pointer-events-none opacity-0 scale-90 group-hover:opacity-20 group-hover:scale-100 transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none">
+                <circle cx="64" cy="64" r="28" stroke="#C8102E" stroke-width="1.5" stroke-dasharray="5 5"></circle>
+                <rect x="46" y="46" width="36" height="36" rx="8" stroke="#9E001F" stroke-width="1.5"></rect>
+              </svg>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group relative overflow-hidden bg-light-surface rounded-lg p-gutter-xl border border-light-outline-variant/40 flex flex-col gap-gutter-md h-full transition-[transform,box-shadow,border-color,background-color] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-md hover:border-light-primary-container/45 hover:bg-light-surface-container-lowest motion-reduce:hover:translate-y-0">
+              <span aria-hidden="true" class="absolute inset-x-0 top-0 h-1 bg-light-primary-container origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out motion-reduce:transition-none"></span>
+              <div class="w-12 h-12 rounded-md bg-light-surface-variant flex items-center justify-center text-light-primary-container shrink-0 transition-[transform,background-color,color] duration-300 ease-out group-hover:bg-light-primary-container group-hover:text-light-on-primary-container group-hover:scale-105 motion-reduce:group-hover:scale-100">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">child_care</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface text-balance transition-colors duration-300 ease-out group-hover:text-light-primary-container" data-design-text-token="title-lg">Early Childhood Development</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                We advance inclusive, play-based early years curricula, caregiver engagement, and nurturing learning environments that build strong cognitive, social, and emotional foundations.
+              </p>
+              <svg aria-hidden="true" viewBox="0 0 96 96" fill="none" class="w-24 h-24 absolute -bottom-4 -right-4 pointer-events-none opacity-0 scale-90 group-hover:opacity-20 group-hover:scale-100 transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none">
+                <polygon points="64,34 90,82 38,82" stroke="#C8102E" stroke-width="1.5"></polygon>
+                <circle cx="64" cy="64" r="16" stroke="#9E001F" stroke-width="1.5"></circle>
+              </svg>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group relative overflow-hidden bg-light-surface rounded-lg p-gutter-xl border border-light-outline-variant/40 flex flex-col gap-gutter-md h-full transition-[transform,box-shadow,border-color,background-color] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-md hover:border-light-primary-container/45 hover:bg-light-surface-container-lowest motion-reduce:hover:translate-y-0">
+              <span aria-hidden="true" class="absolute inset-x-0 top-0 h-1 bg-light-primary-container origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out motion-reduce:transition-none"></span>
+              <div class="w-12 h-12 rounded-md bg-light-surface-variant flex items-center justify-center text-light-primary-container shrink-0 transition-[transform,background-color,color] duration-300 ease-out group-hover:bg-light-primary-container group-hover:text-light-on-primary-container group-hover:scale-105 motion-reduce:group-hover:scale-100">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">favorite</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface text-balance transition-colors duration-300 ease-out group-hover:text-light-primary-container" data-design-text-token="title-lg">Maternal Health</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                We partner with communities and health stakeholders to strengthen maternal health literacy, frontline care capacity, and evidence-led advocacy for safe, equitable outcomes.
+              </p>
+              <svg aria-hidden="true" viewBox="0 0 96 96" fill="none" class="w-24 h-24 absolute -bottom-4 -right-4 pointer-events-none opacity-0 scale-90 group-hover:opacity-20 group-hover:scale-100 transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none">
+                <circle cx="64" cy="64" r="30" stroke="#C8102E" stroke-width="1.5"></circle>
+                <circle cx="64" cy="64" r="18" stroke="#9E001F" stroke-width="1.5"></circle>
+              </svg>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Strategic Approach -->
+      <section id="strategic-approach" class="relative overflow-hidden">
+        <!-- Subtle Background Ripples -->
+        <div class="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden" aria-hidden="true">
+          <div class="relative w-72 h-72 flex items-center justify-center translate-y-4">
+            <span class="absolute inset-0 rounded-full border border-light-primary-container/25 anim-strategic-ripple"></span>
+            <span class="absolute inset-0 rounded-full border border-light-primary-container/20 anim-strategic-ripple" style="animation-delay: 1.6s;"></span>
+            <span class="absolute inset-0 rounded-full border border-light-outline-variant/45 anim-strategic-ripple" style="animation-delay: 3.2s;"></span>
+            <span class="absolute w-44 h-44 rounded-full border border-dashed border-light-outline-variant/35"></span>
+            <span class="absolute w-64 h-64 rounded-full border border-light-outline-variant/20"></span>
+          </div>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-page-margin py-section text-center flex flex-col items-center gap-gutter-lg relative z-10">
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Strategic Approach</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">We believe in solutions that are co-designed, evidence-based, and built for sustainable impact.</p>
+          </div>
+          <div class="w-24 h-24 rounded-full bg-light-surface-variant border border-light-outline-variant/50 shadow-sm flex items-center justify-center text-light-primary-container anim-strategic-pulse">
+            <span class="material-symbols-outlined text-display-md" aria-hidden="true">hub</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs max-w-md">
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Participatory &amp; Contextualized</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">We co-design solutions with clients and communities to ensure relevance and sustainability.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Insights & Updates -->
+      <section id="insights" class="bg-light-surface-container-lowest border-y border-light-outline-variant/40">
+        <div class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+          <div class="text-center flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Insights &amp; Updates</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">Perspectives on education, policy, and innovation across Africa.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg max-w-5xl mx-auto items-stretch">
+            <article data-blog-card="0" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group cursor-pointer bg-light-surface-container-lowest rounded-lg overflow-hidden shadow-sm border border-light-outline-variant/40 flex flex-col justify-between h-full transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:shadow-md hover:border-light-primary-container/40 motion-reduce:hover:translate-y-0">
+              <div>
+                <div class="h-44 bg-gradient-to-r from-light-inverse-surface to-light-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-display-md text-light-on-primary-container/80 transition-transform duration-300 ease-out group-hover:scale-110 motion-reduce:group-hover:scale-100" aria-hidden="true">menu_book</span>
+                </div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                  <div class="flex flex-wrap gap-gutter-sm">
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center rounded-full bg-light-surface-variant text-light-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-sm"><span data-design-text-token="label-sm">Curriculum</span></span>
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center rounded-full bg-light-surface-variant text-light-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-sm"><span data-design-text-token="label-sm">Education</span></span>
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center rounded-full bg-light-surface-variant text-light-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-sm"><span data-design-text-token="label-sm">CBE</span></span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface text-balance transition-colors duration-300 ease-out group-hover:text-light-primary-container" data-design-text-token="title-lg">Transforming Education Through Competency-Based Curricula</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Competency-based education shifts the focus from memorisation to measurable skills. Here&#39;s how PDIA is driving this shift across Uganda.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant/30 flex items-center justify-between">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">PDIA Editorial Team</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">15 March 2026</span>
+                </div>
+                <button type="button" data-blog-open="0" class="font-label text-label-md text-light-primary hover:underline inline-flex items-center gap-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">
+                  <span data-design-text-token="label-md">Read more</span>
+                  <span class="material-symbols-outlined text-body-md transition-transform duration-300 ease-out group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0" aria-hidden="true">chevron_right</span>
+                </button>
+              </footer>
+            </article>
+
+            <article data-blog-card="1" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group cursor-pointer bg-light-surface-container-lowest rounded-lg overflow-hidden shadow-sm border border-light-outline-variant/40 flex flex-col justify-between h-full transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:shadow-md hover:border-light-primary-container/40 motion-reduce:hover:translate-y-0">
+              <div>
+                <div class="h-44 bg-gradient-to-r from-light-inverse-surface to-light-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-display-md text-light-on-primary-container/80 transition-transform duration-300 ease-out group-hover:scale-110 motion-reduce:group-hover:scale-100" aria-hidden="true">menu_book</span>
+                </div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                  <div class="flex flex-wrap gap-gutter-sm">
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center rounded-full bg-light-surface-variant text-light-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-sm"><span data-design-text-token="label-sm">ICT</span></span>
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center rounded-full bg-light-surface-variant text-light-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-sm"><span data-design-text-token="label-sm">Technology</span></span>
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center rounded-full bg-light-surface-variant text-light-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-sm"><span data-design-text-token="label-sm">Inclusion</span></span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface text-balance transition-colors duration-300 ease-out group-hover:text-light-primary-container" data-design-text-token="title-lg">The Role of ICT in Bridging Uganda&#39;s Education Gap</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Technology is no longer a luxury in education — it is a necessity. PDIA explores how ICT can close the gap between urban and rural learning outcomes.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant/30 flex items-center justify-between">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">PDIA Editorial Team</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">20 February 2026</span>
+                </div>
+                <button type="button" data-blog-open="1" class="font-label text-label-md text-light-primary hover:underline inline-flex items-center gap-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">
+                  <span data-design-text-token="label-md">Read more</span>
+                  <span class="material-symbols-outlined text-body-md transition-transform duration-300 ease-out group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0" aria-hidden="true">chevron_right</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Gallery & Who We Work With -->
+      <section id="partners" class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-section">
+        <div class="flex flex-col gap-gutter-xl">
+          <div class="text-center flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Our Gallery</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">Showcasing our impact and community work</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg max-w-4xl mx-auto">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYkXrgGOMQQB6ATk402BcToaZV2jE4lEk2DIXJ-SQNl8tv7wZUiBTRbKLiI1291z_iBWeEql3afjorL_QaUKbawYCyYvq_c3eKUq9_u-BOk3tl8fcCSz6QRHdkEFtTUUjvV9PKjErt9zVb5VwkwDoMNv0TfzIiwv-mOAKWkBFGadSVk9sWtxa6N4muNvtHAts87gnDw0v5Wk-wP0qgq0qDQb04Cn30Mytn30KJvPz9wZDlYbk62-B1tDc" alt="Community members participating in a workshop" class="w-full h-72 object-cover rounded-lg shadow-sm border border-light-outline-variant/40">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDa-j9Y0cXj2gYqCrP19eqkM6BaRLCDFZIbllMerystUxIGBYJ_I1q1DzlF5moZ-Sd-26s-4g2_7j6s7WeqC1KDf0MjfMzm9OtK9Tvc2l6caLJO_znTabhzUzs4wndyhO5fbZak_wTYP4NghU8kczjaskQj_Az9tlYVa5YYxQcZldCJn5JysPCeCNGv9SxRsHxaOwKshlAAnZoWQdmVeyHO1D7d66W-cgvtyQZqNbT_RGxVJQTm1difjNaL" alt="Young leaders during training session" class="w-full h-72 object-cover rounded-lg shadow-sm border border-light-outline-variant/40">
+          </div>
+        </div>
+
+        <!-- Our Team -->
+        <div id="team" class="flex flex-col gap-gutter-xl">
+          <div class="text-center flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Our Team</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-xl mx-auto text-pretty" data-design-text-token="body-lg">
+              Meet the dedicated professionals driving educational transformation across Africa.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg max-w-4xl mx-auto w-full items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group relative overflow-hidden bg-light-surface-container-lowest rounded-lg p-gutter-xl shadow-sm border border-light-outline-variant/40 flex flex-col items-center text-center gap-gutter-md h-full transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-md hover:border-light-primary-container/45 motion-reduce:hover:translate-y-0">
+              <span aria-hidden="true" class="absolute inset-x-0 top-0 h-0.5 bg-light-primary-container origin-center scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out motion-reduce:transition-none"></span>
+              <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-light-outline-variant/50 shrink-0 transition-[transform,border-color,box-shadow] duration-300 ease-out group-hover:scale-105 group-hover:border-light-primary-container/60 group-hover:ring-4 group-hover:ring-light-surface-variant motion-reduce:group-hover:scale-100">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDpFq7x_CdW-PdSk2VeXnuMx1CI2jf8-l6h1ZumOsDmvUu4sOktJjrFQP3HuSW3kGY_yIQjDnnUogXGtQdN-gcr5zwRwMY1eZAGFexaSWXG9TJ8JJ6_hYwA7gjhLdCKYoygtIuMqOBJ09J9124u6yeSyz_gKBlFRs02An0FtS9IlnSKJpFYG_BWu8ZWcBHNNegL1-f42243D170C_Rnd4OUkSmIhgqrQA0WaUUfI6r96TX1wYn3xYNFnMo" alt="Moses Tuhame" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:group-hover:scale-100">
+              </div>
+              <div class="flex flex-col gap-gutter-xs relative z-10">
+                <h3 class="font-headline text-title-lg text-light-on-surface transition-colors duration-300 ease-out group-hover:text-light-primary-container" data-design-text-token="title-lg">Moses Tuhame</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">CEO &amp; Lead Consultant</p>
+              </div>
+              <svg aria-hidden="true" viewBox="0 0 80 80" fill="none" class="w-20 h-20 absolute -bottom-4 -right-4 pointer-events-none opacity-0 scale-90 group-hover:opacity-15 group-hover:scale-100 transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none">
+                <circle cx="52" cy="52" r="24" stroke="#C8102E" stroke-width="1.5" stroke-dasharray="4 4"></circle>
+                <circle cx="52" cy="52" r="14" stroke="#9E001F" stroke-width="1.5"></circle>
+              </svg>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group relative overflow-hidden bg-light-surface-container-lowest rounded-lg p-gutter-xl shadow-sm border border-light-outline-variant/40 flex flex-col items-center text-center gap-gutter-md h-full transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-md hover:border-light-primary-container/45 motion-reduce:hover:translate-y-0">
+              <span aria-hidden="true" class="absolute inset-x-0 top-0 h-0.5 bg-light-primary-container origin-center scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out motion-reduce:transition-none"></span>
+              <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-light-outline-variant/50 shrink-0 transition-[transform,border-color,box-shadow] duration-300 ease-out group-hover:scale-105 group-hover:border-light-primary-container/60 group-hover:ring-4 group-hover:ring-light-surface-variant motion-reduce:group-hover:scale-100">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrChSFmHW8NVbn5Y3PSwWc6uw7uMIL4e5EB2msPruHIq2zbDU1qFC6mfLu62_YbhrLnnF_QTnJOKbe8GvS7QKBFQMqG2HaRKbzh813g2OsfdW3ki3DaYf-fowzeI_lHdkLYYPacrz-tc6GbXECeaG2gNDYksgq5UVN4PEFZ3f-ZMbx9hCXHV_O_CNWla6NTZmCYbDbBa36MKRWJJHSlJYLpHS2kYHELJuA1Rtq-71dnJZnZew_WNTg26U2ACfA" alt="Racheal Kalembe" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:group-hover:scale-100">
+              </div>
+              <div class="flex flex-col gap-gutter-xs relative z-10">
+                <h3 class="font-headline text-title-lg text-light-on-surface transition-colors duration-300 ease-out group-hover:text-light-primary-container" data-design-text-token="title-lg">Racheal Kalembe</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Senior Education Consultant</p>
+              </div>
+              <svg aria-hidden="true" viewBox="0 0 80 80" fill="none" class="w-20 h-20 absolute -bottom-4 -right-4 pointer-events-none opacity-0 scale-90 group-hover:opacity-15 group-hover:scale-100 transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none">
+                <circle cx="52" cy="52" r="24" stroke="#C8102E" stroke-width="1.5" stroke-dasharray="4 4"></circle>
+                <circle cx="52" cy="52" r="14" stroke="#9E001F" stroke-width="1.5"></circle>
+              </svg>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant/40 py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span class="font-display text-title-lg text-light-on-surface" data-design-text-token="title-lg">PDIA Ltd</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Advancing quality, relevance, and equity in learning.</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Eased Blog Read Modal -->
+  <div id="blog-read-modal" role="dialog" aria-modal="true" aria-labelledby="blog-modal-title" aria-hidden="true" class="blog-modal-root fixed inset-0 z-50 flex items-center justify-center p-page-margin bg-light-on-surface/50 backdrop-blur-sm opacity-0 invisible pointer-events-none">
+    <div id="blog-modal-panel" class="blog-modal-panel bg-light-surface-container-lowest rounded-xl shadow-xl border border-light-outline-variant/50 max-w-2xl w-full overflow-hidden opacity-0 translate-y-4 scale-95">
+      <div class="h-28 bg-gradient-to-r from-light-inverse-surface to-light-primary-container relative flex items-center justify-between px-gutter-xl">
+        <div class="flex items-center gap-gutter-md text-light-on-primary-container">
+          <span class="material-symbols-outlined text-headline-lg opacity-90" aria-hidden="true">menu_book</span>
+          <span id="blog-modal-readtime" class="font-label text-label-md opacity-90" data-design-text-token="label-md">4 min read</span>
+        </div>
+        <button type="button" id="blog-modal-close" aria-label="Close article" class="w-10 h-10 rounded-full bg-light-on-primary-container/15 text-light-on-primary-container flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-light-on-primary-container/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="p-gutter-xl flex flex-col gap-gutter-md">
+        <div id="blog-modal-tags" class="flex flex-wrap gap-gutter-sm"></div>
+        <h3 id="blog-modal-title" class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md"></h3>
+        <div class="flex items-center gap-gutter-md text-light-on-surface-variant pb-gutter-xs border-b border-light-outline-variant/30">
+          <span id="blog-modal-author" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md"></span>
+          <span aria-hidden="true">·</span>
+          <span id="blog-modal-date" class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm"></span>
+        </div>
+        <div id="blog-modal-body" class="flex flex-col gap-gutter-md font-body text-body-md text-light-on-surface-variant text-pretty"></div>
+      </div>
+
+      <div class="px-gutter-xl py-gutter-md border-t border-light-outline-variant/30 bg-light-surface flex items-center justify-end">
+        <button type="button" id="blog-modal-done" class="inline-flex items-center justify-center rounded-full bg-light-primary-container text-light-on-primary-container px-gutter-xl py-gutter-sm font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span data-design-text-token="label-lg">Done reading</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var hero = document.getElementById('rolling-hero');
+      if (!hero) return;
+      var slides = hero.querySelectorAll('[data-hero-slide]');
+      var bgs = hero.querySelectorAll('[data-hero-bg]');
+      var tabs = hero.querySelectorAll('[data-hero-tab]');
+      var progressBar = document.getElementById('hero-progress-bar');
+      var DURATION = 5000;
+      var current = 0;
+      var timer = null;
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function animateProgress() {
+        if (!progressBar) return;
+        progressBar.style.transition = 'none';
+        progressBar.style.transform = 'scaleX(0)';
+        void progressBar.offsetWidth;
+        if (reducedMotion) {
+          progressBar.style.transform = 'scaleX(1)';
+          return;
+        }
+        progressBar.style.transition = 'transform ' + DURATION + 'ms linear';
+        progressBar.style.transform = 'scaleX(1)';
+      }
+
+      function pauseProgress() {
+        if (!progressBar) return;
+        progressBar.style.transition = 'none';
+        progressBar.style.transform = 'scaleX(0)';
+      }
+
+      function activate(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach(function (el, i) {
+          var isActive = i === current;
+          el.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+          if (isActive) {
+            el.classList.add('opacity-100', 'visible');
+            el.classList.remove('opacity-0', 'invisible', 'pointer-events-none');
+          } else {
+            el.classList.remove('opacity-100', 'visible');
+            el.classList.add('opacity-0', 'invisible', 'pointer-events-none');
+          }
+        });
+        bgs.forEach(function (el, i) {
+          if (i === current) {
+            el.classList.add('opacity-100');
+            el.classList.remove('opacity-0');
+          } else {
+            el.classList.remove('opacity-100');
+            el.classList.add('opacity-0');
+          }
+        });
+        tabs.forEach(function (tab, i) {
+          var isActive = i === current;
+          tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          if (isActive) {
+            tab.classList.add('bg-light-primary-container', 'opacity-100', 'scale-x-100');
+            tab.classList.remove('bg-light-outline-variant', 'opacity-55', 'scale-x-50', 'hover:opacity-85');
+          } else {
+            tab.classList.remove('bg-light-primary-container', 'opacity-100', 'scale-x-100');
+            tab.classList.add('bg-light-outline-variant', 'opacity-55', 'scale-x-50', 'hover:opacity-85');
+          }
+        });
+      }
+
+      function startTimer() {
+        stopTimer();
+        animateProgress();
+        timer = setInterval(function () {
+          activate(current + 1);
+          animateProgress();
+        }, DURATION);
+      }
+
+      function stopTimer() {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+        pauseProgress();
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var idx = parseInt(tab.getAttribute('data-hero-tab'), 10);
+          activate(idx);
+          startTimer();
+        });
+      });
+
+      hero.addEventListener('mouseenter', stopTimer);
+      hero.addEventListener('mouseleave', startTimer);
+      activate(0);
+      startTimer();
+    })();
+
+    (function () {
+      var about = document.getElementById('about');
+      if (!about) return;
+      var layers = about.querySelectorAll('[data-about-geo]');
+      if (!layers.length) return;
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion) return;
+
+      var rafId = null;
+      var targetX = 0;
+      var targetY = 0;
+
+      function applyTransforms(active) {
+        layers.forEach(function (layer) {
+          if (!active) {
+            layer.style.transform = 'translate3d(0px, 0px, 0) rotate(0deg) scale(1)';
+            return;
+          }
+          var depth = parseFloat(layer.getAttribute('data-depth') || '16');
+          var rot = parseFloat(layer.getAttribute('data-rotate') || '5');
+          var tx = (targetX * depth).toFixed(2);
+          var ty = (targetY * depth).toFixed(2);
+          var deg = ((targetX - targetY) * rot).toFixed(2);
+          layer.style.transform = 'translate3d(' + tx + 'px, ' + ty + 'px, 0) rotate(' + deg + 'deg) scale(1.04)';
+        });
+        rafId = null;
+      }
+
+      about.addEventListener('mousemove', function (e) {
+        var rect = about.getBoundingClientRect();
+        targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(function () {
+            applyTransforms(true);
+          });
+        }
+      });
+
+      about.addEventListener('mouseleave', function () {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        applyTransforms(false);
+      });
+    })();
+
+    (function () {
+      var modal = document.getElementById('blog-read-modal');
+      var panel = document.getElementById('blog-modal-panel');
+      var closeBtn = document.getElementById('blog-modal-close');
+      var doneBtn = document.getElementById('blog-modal-done');
+      var tagsEl = document.getElementById('blog-modal-tags');
+      var titleEl = document.getElementById('blog-modal-title');
+      var authorEl = document.getElementById('blog-modal-author');
+      var dateEl = document.getElementById('blog-modal-date');
+      var readtimeEl = document.getElementById('blog-modal-readtime');
+      var bodyEl = document.getElementById('blog-modal-body');
+      if (!modal || !panel) return;
+
+      var articles = [
+        {
+          tags: ['Curriculum', 'Education', 'CBE'],
+          title: 'Transforming Education Through Competency-Based Curricula',
+          author: 'PDIA Editorial Team',
+          date: '15 March 2026',
+          readtime: '4 min read',
+          paragraphs: [
+            'Competency-based education shifts the focus from memorisation to measurable skills. Across Uganda, schools and teacher training colleges are rethinking how classroom instruction translates into real-world problem solving, collaboration, and critical thinking.',
+            'Through participatory curriculum design workshops, PDIA works alongside Ministry of Education specialists, headteachers, and classroom practitioners to align syllabi, formative assessments, and teacher guides with local realities rather than abstract checklists.',
+            'Sustaining this transition requires more than new textbooks. Continuous school-based coaching, peer learning communities, and practical classroom observation tools give educators the confidence to adopt learner-centred pedagogy every day.'
+          ]
+        },
+        {
+          tags: ['ICT', 'Technology', 'Inclusion'],
+          title: "The Role of ICT in Bridging Uganda's Education Gap",
+          author: 'PDIA Editorial Team',
+          date: '20 February 2026',
+          readtime: '5 min read',
+          paragraphs: [
+            'Technology is no longer a luxury in education — it is a necessity. When thoughtfully integrated, digital learning tools can close persistent gaps between urban and rural learning outcomes without leaving behind low-connectivity communities.',
+            'PDIA partners with local schools and NGOs to pair offline-ready open educational resources with structured teacher capacity building, ensuring devices serve clear pedagogical goals rather than sitting idle.',
+            'By embedding inclusive design principles—such as audio-supported literacy modules and low-bandwidth teacher mentoring—rural classrooms gain equitable access to high-quality instructional support.'
+          ]
+        }
+      ];
+
+      var lastTrigger = null;
+
+      function openModal(idx, trigger) {
+        var article = articles[idx];
+        if (!article) return;
+        lastTrigger = trigger || null;
+
+        tagsEl.innerHTML = '';
+        article.tags.forEach(function (tag) {
+          var badge = document.createElement('span');
+          badge.className = 'inline-flex items-center rounded-full bg-light-surface-variant text-light-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-sm';
+          badge.textContent = tag;
+          tagsEl.appendChild(badge);
+        });
+
+        titleEl.textContent = article.title;
+        authorEl.textContent = article.author;
+        dateEl.textContent = article.date;
+        readtimeEl.textContent = article.readtime;
+
+        bodyEl.innerHTML = '';
+        article.paragraphs.forEach(function (text) {
+          var p = document.createElement('p');
+          p.textContent = text;
+          bodyEl.appendChild(p);
+        });
+
+        modal.setAttribute('aria-hidden', 'false');
+        modal.classList.remove('opacity-0', 'invisible', 'pointer-events-none');
+        modal.classList.add('opacity-100', 'visible');
+
+        window.requestAnimationFrame(function () {
+          panel.classList.remove('opacity-0', 'translate-y-4', 'scale-95');
+          panel.classList.add('opacity-100', 'translate-y-0', 'scale-100');
+          if (closeBtn) closeBtn.focus();
+        });
+      }
+
+      function closeModal() {
+        if (modal.getAttribute('aria-hidden') === 'true') return;
+        modal.setAttribute('aria-hidden', 'true');
+        panel.classList.remove('opacity-100', 'translate-y-0', 'scale-100');
+        panel.classList.add('opacity-0', 'translate-y-4', 'scale-95');
+        modal.classList.remove('opacity-100', 'visible');
+        modal.classList.add('opacity-0', 'invisible', 'pointer-events-none');
+
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+          lastTrigger.focus();
+        }
+      }
+
+      document.querySelectorAll('[data-blog-card]').forEach(function (card) {
+        card.addEventListener('click', function () {
+          var idx = parseInt(card.getAttribute('data-blog-card'), 10);
+          var btn = card.querySelector('[data-blog-open]');
+          openModal(idx, btn || card);
+        });
+      });
+
+      document.querySelectorAll('[data-blog-open]').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var idx = parseInt(btn.getAttribute('data-blog-open'), 10);
+          openModal(idx, btn);
+        });
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (doneBtn) doneBtn.addEventListener('click', closeModal);
+
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.getAttribute('aria-hidden') === 'false') {
+          closeModal();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

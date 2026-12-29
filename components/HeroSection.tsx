@@ -1,150 +1,193 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useContent } from '../ContentContext';
 
-const Pattern1: React.FC<{ className?: string }> = ({ className }) => (
-    /* ... SVG content ... */
-    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" className={className}>
-        <defs>
-            <pattern id="p1" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <path d="M 0 5 L 80 5 M 0 15 L 80 15 M 0 25 L 80 25 M 0 35 L 80 35 M 0 45 L 80 45 M 0 55 L 80 55 M 0 65 L 80 65 M 0 75 L 80 75" stroke="#FECACA" strokeWidth="1" />
-            </pattern>
-        </defs>
-        <rect x="0" y="0" width="100%" height="100%" fill="url(#p1)" />
-    </svg>
+/* ─── Animated SVG Backgrounds ────────────────────────────────────── */
+
+const HeroBgTeacher: React.FC = () => (
+  <svg className="w-full h-full" viewBox="0 0 1280 520" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g className="anim-orbit-slow" opacity="0.22">
+      <circle cx="190" cy="260" r="140" stroke="var(--color-pdi-primary-container)" strokeWidth="1.5" strokeDasharray="8 8" />
+      <circle cx="190" cy="260" r="95" stroke="var(--color-pdi-outline-variant)" strokeWidth="1.5" />
+    </g>
+    <g className="anim-float-slow" opacity="0.28">
+      <circle cx="190" cy="120" r="8" fill="var(--color-pdi-primary-container)" />
+      <circle cx="310" cy="210" r="6" fill="var(--color-pdi-primary)" />
+      <circle cx="110" cy="340" r="10" stroke="var(--color-pdi-primary-container)" strokeWidth="2" fill="var(--color-pdi-surface-variant)" />
+      <path d="M190 120 L310 210 L110 340 Z" stroke="var(--color-pdi-primary-container)" strokeWidth="1.5" strokeDasharray="4 4" />
+    </g>
+    <g className="anim-float-reverse" opacity="0.25">
+      <path d="M980 140 C1020 120, 1060 120, 1090 145 L1090 250 C1060 230, 1020 230, 980 250 Z" stroke="var(--color-pdi-primary-container)" strokeWidth="2" fill="var(--color-pdi-surface-variant)" fillOpacity="0.35" />
+      <path d="M1090 145 C1120 120, 1160 120, 1200 140 L1200 250 C1160 230, 1120 230, 1090 250 Z" stroke="var(--color-pdi-primary-container)" strokeWidth="2" fill="var(--color-pdi-surface-variant)" fillOpacity="0.2" />
+      <circle cx="1090" cy="105" r="16" stroke="var(--color-pdi-primary)" strokeWidth="2" />
+    </g>
+    <g className="anim-pulse-gentle" opacity="0.2">
+      <circle cx="1040" cy="370" r="56" stroke="var(--color-pdi-primary-container)" strokeWidth="1.5" />
+      <circle cx="1130" cy="390" r="34" stroke="var(--color-pdi-outline-variant)" strokeWidth="2" />
+    </g>
+  </svg>
 );
 
-const Pattern2: React.FC<{ className?: string }> = ({ className }) => (
-    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" className={className}>
-        <defs>
-            <pattern id="p2" x="10" y="10" width="40" height="40" patternUnits="userSpaceOnUse">
-                <circle cx="10" cy="10" r="2" fill="#FECACA"></circle>
-            </pattern>
-        </defs>
-        <rect x="0" y="0" width="100%" height="100%" fill="url(#p2)"></rect>
-    </svg>
+const HeroBgECD: React.FC = () => (
+  <svg className="w-full h-full" viewBox="0 0 1280 520" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g className="anim-float-slow" opacity="0.26">
+      <rect x="110" y="130" width="68" height="68" rx="14" stroke="var(--color-pdi-primary-container)" strokeWidth="2" fill="var(--color-pdi-surface-variant)" fillOpacity="0.35" />
+      <rect x="195" y="185" width="54" height="54" rx="12" stroke="var(--color-pdi-primary)" strokeWidth="2" />
+      <circle cx="155" cy="275" r="32" stroke="var(--color-pdi-primary-container)" strokeWidth="2" strokeDasharray="6 6" />
+    </g>
+    <g className="anim-float-reverse" opacity="0.26">
+      <path d="M1010 350 C1010 260, 1080 220, 1090 150 C1100 220, 1170 260, 1170 350" stroke="var(--color-pdi-primary-container)" strokeWidth="2" fill="none" />
+      <path d="M1090 280 C1050 250, 1010 245, 990 215 C1030 215, 1065 235, 1090 280 Z" stroke="var(--color-pdi-primary-container)" strokeWidth="1.5" fill="var(--color-pdi-surface-variant)" fillOpacity="0.4" />
+      <path d="M1090 245 C1130 215, 1170 210, 1190 180 C1150 180, 1115 200, 1090 245 Z" stroke="var(--color-pdi-primary)" strokeWidth="1.5" fill="var(--color-pdi-surface-variant)" fillOpacity="0.3" />
+    </g>
+    <g className="anim-pulse-gentle" opacity="0.24">
+      <circle cx="260" cy="360" r="46" stroke="var(--color-pdi-outline-variant)" strokeWidth="2" />
+      <circle cx="960" cy="140" r="24" stroke="var(--color-pdi-primary-container)" strokeWidth="1.5" />
+    </g>
+  </svg>
 );
 
-const Pattern3: React.FC<{ className?: string }> = ({ className }) => (
-    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" className={className}>
-        <defs>
-            <pattern id="p3" width="20" height="20" patternUnits="userSpaceOnUse">
-                <path d="M 0,10 L 10,0 M 10,20 L 20,10" stroke="#FECACA" strokeWidth="1"></path>
-            </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#p3)"></rect>
-    </svg>
+const HeroBgMaternal: React.FC = () => (
+  <svg className="w-full h-full" viewBox="0 0 1280 520" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g className="anim-pulse-gentle" opacity="0.25">
+      <circle cx="200" cy="250" r="120" stroke="var(--color-pdi-primary-container)" strokeWidth="1.5" />
+      <circle cx="200" cy="250" r="82" stroke="var(--color-pdi-outline-variant)" strokeWidth="2" />
+      <circle cx="200" cy="250" r="44" fill="var(--color-pdi-surface-variant)" fillOpacity="0.5" stroke="var(--color-pdi-primary-container)" strokeWidth="1.5" />
+    </g>
+    <g className="anim-float-slow" opacity="0.28">
+      <path d="M60 390 L220 390 L245 350 L275 425 L305 325 L335 410 L360 390 L500 390" stroke="var(--color-pdi-primary-container)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+    <g className="anim-float-reverse" opacity="0.26">
+      <path d="M1020 330 C980 260, 1020 160, 1100 150 C1180 140, 1220 230, 1170 310 C1140 355, 1070 365, 1020 330 Z" stroke="var(--color-pdi-primary-container)" strokeWidth="2" fill="var(--color-pdi-surface-variant)" fillOpacity="0.3" />
+      <circle cx="1100" cy="235" r="36" stroke="var(--color-pdi-primary)" strokeWidth="2" />
+      <circle cx="1005" cy="145" r="14" stroke="var(--color-pdi-primary-container)" strokeWidth="1.5" />
+    </g>
+  </svg>
 );
 
-const Pattern4: React.FC<{ className?: string }> = ({ className }) => (
-    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" className={className}>
-        <defs>
-            <pattern id="p4" width="50" height="50" patternUnits="userSpaceOnUse">
-                <circle cx="25" cy="25" r="10" stroke="#FECACA" strokeWidth="1" fill="none"></circle>
-            </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#p4)"></rect>
-    </svg>
-);
+const bgComponents = [HeroBgTeacher, HeroBgECD, HeroBgMaternal];
 
-const Pattern5: React.FC<{ className?: string }> = ({ className }) => (
-    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" className={className}>
-        <defs>
-            <pattern id="p5" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
-                <path d="M 0 0 L 15 30 L 30 0 Z" fill="rgba(254, 202, 202, 0.5)"></path>
-            </pattern>
-        </defs>
-        <rect x="0" y="0" width="100%" height="100%" fill="url(#p5)" />
-    </svg>
-);
-
-const Pattern6: React.FC<{ className?: string }> = ({ className }) => (
-    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" className={className}>
-        <defs>
-            <pattern id="p6" width="25" height="25" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <path d="M 12.5 0 L 12.5 25 M 0 12.5 L 25 12.5" stroke="#FECACA" strokeWidth="1"></path>
-            </pattern>
-        </defs>
-        <rect x="0" y="0" width="100%" height="100%" fill="url(#p6)" />
-    </svg>
-);
-
-
-const backgroundPatterns = [
-    <Pattern1 key="p1" className="w-full h-full" />,
-    <Pattern2 key="p2" className="w-full h-full" />,
-    <Pattern3 key="p3" className="w-full h-full" />,
-    <Pattern4 key="p4" className="w-full h-full" />,
-    <Pattern5 key="p5" className="w-full h-full" />,
-    <Pattern6 key="p6" className="w-full h-full" />,
+/* ─── Fallback slide data when content.services doesn't match ──────── */
+const fallbackSlides = [
+  { title: 'Teacher Training & Capacity Development', description: 'Equipping educators, school leaders, and policy stakeholders with continuous professional development, learner-centred pedagogy, and sustainable systems support.' },
+  { title: 'Early Childhood Development', description: 'Advancing inclusive, play-based early years curricula, caregiver engagement, and nurturing learning environments that build lifelong foundations.' },
+  { title: 'Maternal Health', description: 'Strengthening community maternal health literacy, frontline health worker capacity, and evidence-led advocacy for safe, equitable maternal care.' }
 ];
 
+/* ─── HeroSection ─────────────────────────────────────────────────── */
 const HeroSection: React.FC = () => {
-    const { content } = useContent();
-    const [currentIndex, setCurrentIndex] = useState(0);
+  const { content } = useContent();
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const progressRef = useRef(0);
 
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setCurrentIndex((prevIndex) => (prevIndex + 1) % content.services.length);
-        }, 5000);
+  const slides = content.services.length >= 3 ? content.services : fallbackSlides;
 
-        return () => clearInterval(interval);
-    }, [content.services.length]);
+  const stopTimer = useCallback(() => {
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+  }, []);
 
-    const handleLearnMoreClick = () => {
-        const servicesSection = document.getElementById('services');
-        if (servicesSection) {
-            servicesSection.scrollIntoView({ behavior: 'smooth' });
-        }
-    };
+  const startTimer = useCallback(() => {
+    stopTimer();
+    progressRef.current = 0;
+    setProgress(0);
+    timerRef.current = setInterval(() => {
+      progressRef.current += 1;
+      setProgress(progressRef.current);
+      if (progressRef.current >= 100) {
+        progressRef.current = 0;
+        setProgress(0);
+        setCurrentIndex((prev) => (prev + 1) % slides.length);
+      }
+    }, 50); // 100 * 50ms = 5000ms total
+  }, [slides.length, stopTimer]);
 
-    return (
-        <section className="relative h-screen w-full flex items-center justify-center overflow-hidden text-center bg-white">
-            {/* Loader */}
-            <div className="absolute top-0 left-0 h-1 w-full z-20">
-                <div
-                    key={currentIndex}
-                    className="h-full bg-pdi-red animate-slide-progress"
-                ></div>
+  useEffect(() => {
+    startTimer();
+    return stopTimer;
+  }, [startTimer, stopTimer]);
+
+  const handleTabClick = (index: number) => {
+    setCurrentIndex(index);
+    progressRef.current = 0;
+    setProgress(0);
+    stopTimer();
+    startTimer();
+  };
+
+  return (
+    <section id="rolling-hero" className="bg-pdi-surface-container-lowest border-b border-pdi-outline-variant/40 relative overflow-hidden">
+      {/* Animated Background Layers */}
+      {bgComponents.map((Bg, index) => (
+        <div
+          key={index}
+          className="hero-bg-layer absolute inset-0 pointer-events-none overflow-hidden"
+          style={{ opacity: index === currentIndex ? 1 : 0 }}
+        >
+          <Bg />
+        </div>
+      ))}
+
+      <div className="max-w-4xl mx-auto px-page-margin py-20 relative z-10 flex flex-col items-center text-center gap-gutter-lg min-h-[400px] justify-center">
+        {/* Slide Content */}
+        <div className="grid w-full items-center">
+          {slides.map((slide, index) => (
+            <div
+              key={index}
+              className="hero-slide-layer col-start-1 row-start-1 flex flex-col items-center justify-center gap-gutter-md"
+              style={{
+                opacity: index === currentIndex ? 1 : 0,
+                visibility: index === currentIndex ? 'visible' : 'hidden',
+                pointerEvents: index === currentIndex ? 'auto' : 'none'
+              }}
+            >
+              <h1 className="font-display text-display-lg max-sm:text-display-lg-mobile text-pdi-primary-container text-balance">
+                {'title' in slide ? slide.title : (slide as any).title}
+              </h1>
+              <p className="font-body text-body-lg text-pdi-on-surface-variant max-w-2xl text-pretty">
+                {'description' in slide ? slide.description : ''}
+              </p>
             </div>
+          ))}
+        </div>
 
-            {/* Background Patterns Slideshow */}
-            {backgroundPatterns.map((PatternComponent, index) => (
-                <div
-                    key={index}
-                    className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${index === currentIndex ? 'opacity-100' : 'opacity-0'}`}
-                >
-                    {PatternComponent}
-                </div>
+        {/* CTA + Tab Controls */}
+        <div className="flex flex-col items-center gap-gutter-lg pt-gutter-xs">
+          <a
+            href="#what-we-do"
+            className="inline-flex items-center justify-center rounded-full bg-pdi-primary-container text-pdi-on-primary-container px-gutter-xl py-gutter-sm font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:bg-pdi-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pdi-primary"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById('what-we-do')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+          >
+            Learn More
+          </a>
+
+          <div role="tablist" aria-label="Highlight focus areas" className="flex items-center justify-center gap-gutter-sm">
+            {slides.map((_, index) => (
+              <button
+                key={index}
+                type="button"
+                role="tab"
+                aria-selected={index === currentIndex}
+                aria-label={`Slide ${index + 1}`}
+                onClick={() => handleTabClick(index)}
+                className={`w-8 h-2 rounded-full transition-all duration-500 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pdi-primary ${
+                  index === currentIndex
+                    ? 'bg-pdi-primary-container opacity-100 scale-x-100'
+                    : 'bg-pdi-outline-variant opacity-55 scale-x-50 hover:opacity-85'
+                }`}
+              />
             ))}
-
-            {/* Content Container */}
-            <div className="relative z-10 px-4 flex flex-col items-center w-full max-w-7xl mx-auto">
-                {/* Text Slideshow Container */}
-                <div className="relative w-full h-auto min-h-[200px] md:min-h-[240px] mb-8 flex items-center justify-center">
-                    {content.services.map((service, index) => (
-                        <div
-                            key={index}
-                            className={`absolute inset-0 flex items-center justify-center transition-opacity duration-1000 ease-in-out ${index === currentIndex ? 'opacity-100' : 'opacity-0'}`}
-                        >
-                            <h1 className="text-4xl md:text-6xl font-extrabold text-pdi-red tracking-tight leading-tight w-full px-4 md:px-8 text-center">
-                                {service.title.split(' ').map((word, i) => (
-                                    <span key={i} className="inline-block mx-1">{word}</span>
-                                ))}
-                            </h1>
-                        </div>
-                    ))}
-                </div>
-
-                {/* Learn More Button */}
-                <button
-                    onClick={handleLearnMoreClick}
-                    className="bg-pdi-red hover:bg-pdi-red/90 text-white font-bold py-3 px-8 rounded-full text-lg transition-transform duration-300 ease-in-out transform hover:scale-105 shadow-lg"
-                >
-                    Learn More
-                </button>
-            </div>
-        </section>
-    );
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default HeroSection;

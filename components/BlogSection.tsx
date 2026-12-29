@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useContent } from '../ContentContext';
 import type { BlogPost } from '../types';
 
+/* ─── Blog Card ───────────────────────────────────────────────────── */
 const BlogCard: React.FC<{ post: BlogPost; onClick: (post: BlogPost) => void }> = ({ post, onClick }) => {
   const formattedDate = new Date(post.date).toLocaleDateString('en-GB', {
     day: 'numeric', month: 'long', year: 'numeric'
@@ -9,108 +10,155 @@ const BlogCard: React.FC<{ post: BlogPost; onClick: (post: BlogPost) => void }> 
 
   return (
     <article
+      data-blog-card="0"
       onClick={() => onClick(post)}
-      className="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer overflow-hidden group flex flex-col"
+      className="group cursor-pointer bg-pdi-surface-container-lowest rounded-lg overflow-hidden shadow-sm border border-pdi-outline-variant/40 flex flex-col justify-between h-full transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-md hover:border-pdi-primary-container/40 motion-reduce:hover:translate-y-0"
     >
-      {post.image && (
-        <div className="h-48 overflow-hidden">
-          <img
-            src={post.image}
-            alt={post.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          />
-        </div>
-      )}
-      {!post.image && (
-        <div className="h-48 bg-gradient-to-br from-pdi-dark-blue to-pdi-red flex items-center justify-center">
-          <svg className="w-16 h-16 text-white/30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-          </svg>
-        </div>
-      )}
-      <div className="p-6 flex flex-col flex-1">
-        <div className="flex flex-wrap gap-2 mb-3">
-          {post.tags?.map((tag, i) => (
-            <span key={i} className="text-xs font-semibold bg-pdi-red/10 text-pdi-red px-2 py-1 rounded-full">
-              {tag}
-            </span>
-          ))}
-        </div>
-        <h3 className="text-lg font-bold text-pdi-dark-blue mb-2 group-hover:text-pdi-red transition-colors leading-snug">
-          {post.title}
-        </h3>
-        <p className="text-sm text-pdi-gray leading-relaxed flex-1 line-clamp-3">
-          {post.excerpt}
-        </p>
-        <div className="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
-          <div>
-            <p className="text-xs font-semibold text-pdi-dark-blue">{post.author}</p>
-            <p className="text-xs text-gray-400">{formattedDate}</p>
+      <div>
+        {/* Header image area */}
+        {post.image ? (
+          <div className="h-44 overflow-hidden">
+            <img src={post.image} alt={post.title} className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:group-hover:scale-100" />
           </div>
-          <span className="text-pdi-red text-sm font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-            Read more
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
-          </span>
+        ) : (
+          <div className="h-44 bg-gradient-to-r from-pdi-on-surface to-pdi-primary-container flex items-center justify-center">
+            <span className="material-symbols-outlined text-display-md text-pdi-on-primary-container/80 transition-transform duration-300 ease-out group-hover:scale-110 motion-reduce:group-hover:scale-100" aria-hidden="true">menu_book</span>
+          </div>
+        )}
+
+        <div className="p-gutter-lg flex flex-col gap-gutter-md">
+          {/* Tags */}
+          {post.tags && post.tags.length > 0 && (
+            <div className="flex flex-wrap gap-gutter-sm">
+              {post.tags.map((tag, i) => (
+                <span key={i} className="inline-flex items-center rounded-full bg-pdi-surface-variant text-pdi-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-sm">{tag}</span>
+              ))}
+            </div>
+          )}
+
+          <h3 className="font-headline text-title-lg text-pdi-on-surface text-balance transition-colors duration-300 ease-out group-hover:text-pdi-primary-container">
+            {post.title}
+          </h3>
+          <p className="font-body text-body-md text-pdi-on-surface-variant text-pretty line-clamp-3">{post.excerpt}</p>
         </div>
       </div>
+
+      {/* Footer */}
+      <footer className="px-gutter-lg py-gutter-md border-t border-pdi-outline-variant/30 flex items-center justify-between">
+        <div className="flex flex-col">
+          <span className="font-label text-label-md text-pdi-on-surface">{post.author}</span>
+          <span className="font-body text-body-sm text-pdi-on-surface-variant tabular-nums">{formattedDate}</span>
+        </div>
+        <span className="font-label text-label-md text-pdi-primary hover:underline inline-flex items-center gap-gutter-xs">
+          Read more
+          <span className="material-symbols-outlined text-body-md transition-transform duration-300 ease-out group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0" aria-hidden="true">chevron_right</span>
+        </span>
+      </footer>
     </article>
   );
 };
 
+/* ─── Blog Modal ──────────────────────────────────────────────────── */
 const BlogModal: React.FC<{ post: BlogPost; onClose: () => void }> = ({ post, onClose }) => {
+  const modalRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
   const formattedDate = new Date(post.date).toLocaleDateString('en-GB', {
     day: 'numeric', month: 'long', year: 'numeric'
   });
 
+  useEffect(() => {
+    // Trigger enter animation
+    requestAnimationFrame(() => setVisible(true));
+  }, []);
+
+  const handleClose = useCallback(() => {
+    setVisible(false);
+    setTimeout(onClose, 360); // match CSS transition
+  }, [onClose]);
+
+  // Keyboard: Escape to close
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') handleClose();
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [handleClose]);
+
+  const modalClassName = `blog-modal-root fixed inset-0 z-50 flex items-center justify-center p-page-margin bg-pdi-on-surface/50 backdrop-blur-sm ${
+    visible ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
+  }`;
+
+  const panelClassName = `blog-modal-panel bg-pdi-surface-container-lowest rounded-xl shadow-xl border border-pdi-outline-variant/50 max-w-2xl w-full overflow-hidden ${
+    visible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-4 scale-95'
+  }`;
+
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
-      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
-    >
-      <div className="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
-        {post.image && (
-          <div className="h-64 overflow-hidden rounded-t-2xl">
-            <img src={post.image} alt={post.title} className="w-full h-full object-cover" />
+    <div ref={modalRef} className={modalClassName} role="dialog" aria-modal="true" aria-labelledby="blog-modal-title" onClick={(e) => { if (e.target === e.currentTarget) handleClose(); }}>
+      <div ref={panelRef} className={panelClassName}>
+        {/* Header */}
+        <div className="h-28 bg-gradient-to-r from-pdi-on-surface to-pdi-primary-container relative flex items-center justify-between px-gutter-xl">
+          <div className="flex items-center gap-gutter-md text-pdi-on-primary-container">
+            <span className="material-symbols-outlined text-headline-lg opacity-90" aria-hidden="true">menu_book</span>
+            <span className="font-label text-label-md opacity-90">{Math.ceil(post.content.length / 1000)} min read</span>
           </div>
-        )}
-        <div className="p-8 text-left">
-          <div className="flex items-start justify-between mb-4">
-            <div className="flex flex-wrap gap-2">
-              {post.tags?.map((tag, i) => (
-                <span key={i} className="text-xs font-semibold bg-pdi-red/10 text-pdi-red px-2 py-1 rounded-full">
-                  {tag}
-                </span>
+          <button
+            type="button"
+            onClick={handleClose}
+            aria-label="Close article"
+            className="w-10 h-10 rounded-full bg-pdi-on-primary-container/15 text-pdi-on-primary-container flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-pdi-on-primary-container/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pdi-on-primary-container"
+          >
+            <span className="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        {/* Body */}
+        <div className="p-gutter-xl flex flex-col gap-gutter-md">
+          {post.tags && post.tags.length > 0 && (
+            <div className="flex flex-wrap gap-gutter-sm">
+              {post.tags.map((tag, i) => (
+                <span key={i} className="inline-flex items-center rounded-full bg-pdi-surface-variant text-pdi-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-sm">{tag}</span>
               ))}
             </div>
-            <button
-              onClick={onClose}
-              className="ml-4 flex-shrink-0 text-gray-400 hover:text-pdi-red transition-colors"
-              aria-label="Close"
-            >
-              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
+          )}
+
+          <h3 id="blog-modal-title" className="font-headline text-headline-md text-pdi-on-surface text-balance">{post.title}</h3>
+
+          <div className="flex items-center gap-gutter-md text-pdi-on-surface-variant pb-gutter-xs border-b border-pdi-outline-variant/30">
+            <span className="font-label text-label-md text-pdi-on-surface">{post.author}</span>
+            <span aria-hidden="true">·</span>
+            <span className="font-body text-body-sm tabular-nums">{formattedDate}</span>
           </div>
-          <h2 className="text-2xl md:text-3xl font-extrabold text-pdi-dark-blue mb-3 leading-tight text-left">
-            {post.title}
-          </h2>
-          <div className="flex items-center gap-3 mb-6 text-sm text-gray-500">
-            <span className="font-semibold text-pdi-dark-blue">{post.author}</span>
-            <span>·</span>
-            <span>{formattedDate}</span>
-          </div>
-          <div className="text-left text-pdi-gray leading-relaxed whitespace-pre-wrap text-base">
+
+          {post.image && (
+            <div className="rounded-lg overflow-hidden">
+              <img src={post.image} alt={post.title} className="w-full h-48 object-cover" />
+            </div>
+          )}
+
+          <div className="flex flex-col gap-gutter-md font-body text-body-md text-pdi-on-surface-variant text-pretty whitespace-pre-wrap">
             {post.content}
           </div>
+        </div>
+
+        {/* Footer */}
+        <div className="px-gutter-xl py-gutter-md border-t border-pdi-outline-variant/30 bg-pdi-surface flex items-center justify-end">
+          <button
+            type="button"
+            onClick={handleClose}
+            className="inline-flex items-center justify-center rounded-full bg-pdi-primary-container text-pdi-on-primary-container px-gutter-xl py-gutter-sm font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:bg-pdi-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pdi-primary"
+          >
+            Done reading
+          </button>
         </div>
       </div>
     </div>
   );
 };
 
+/* ─── Blog Section ────────────────────────────────────────────────── */
 const BlogSection: React.FC = () => {
   const { content } = useContent();
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
@@ -119,31 +167,24 @@ const BlogSection: React.FC = () => {
 
   return (
     <>
-      <section id="blog" className="py-20 bg-white scroll-mt-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-extrabold text-pdi-dark-blue">
-              {content.blogTitle || 'Insights & Updates'}
-            </h2>
-            {content.blogSubtitle && (
-              <p className="mt-3 text-base text-pdi-gray max-w-xl mx-auto italic truncate" title={content.blogSubtitle}>
-                {content.blogSubtitle}
-              </p>
-            )}
+      <section id="blog" className="bg-pdi-surface-container-lowest border-y border-pdi-outline-variant/40">
+        <div className="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+          <div className="text-center flex flex-col gap-gutter-sm">
+            <h2 className="font-headline text-headline-lg text-pdi-on-surface">{content.blogTitle || 'Insights & Updates'}</h2>
+            {content.blogSubtitle && <p className="font-body text-body-lg text-pdi-on-surface-variant whitespace-pre-line">{content.blogSubtitle}</p>}
           </div>
+
           {publishedPosts.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg max-w-5xl mx-auto items-stretch">
               {publishedPosts.map((post) => (
                 <BlogCard key={post.id} post={post} onClick={setSelectedPost} />
               ))}
             </div>
           ) : (
-            <div className="text-center py-12 text-pdi-gray">
-              <svg className="mx-auto mb-4 w-12 h-12 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-              </svg>
-              <p className="text-lg font-medium">No posts published yet.</p>
-              <p className="text-sm mt-1">Check back soon for insights and updates.</p>
+            <div className="text-center py-gutter-xl text-pdi-on-surface-variant flex flex-col items-center gap-gutter-md">
+              <span className="material-symbols-outlined text-display-md opacity-40" aria-hidden="true">menu_book</span>
+              <p className="font-body text-body-lg font-medium">No posts published yet.</p>
+              <p className="font-body text-body-sm">Check back soon for insights and updates.</p>
             </div>
           )}
         </div>

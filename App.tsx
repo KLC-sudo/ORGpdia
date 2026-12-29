@@ -22,17 +22,13 @@ const AppContent: React.FC = () => {
   const [checkingAuth, setCheckingAuth] = React.useState(true);
   const initialUrlChecked = useRef(false);
 
-  // Check authentication status on mount
   useEffect(() => {
     checkAuth();
 
-    // Add keyboard shortcut: Ctrl/Cmd + Shift + A for admin access
     const handleKeyPress = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'A') {
         e.preventDefault();
-        if (!isAuthenticated) {
-          setShowLogin(true);
-        }
+        if (!isAuthenticated) setShowLogin(true);
       }
     };
 
@@ -40,7 +36,6 @@ const AppContent: React.FC = () => {
     return () => window.removeEventListener('keydown', handleKeyPress);
   }, [isAuthenticated]);
 
-  // Check URL for /admin/login after auth check completes
   useEffect(() => {
     if (!checkingAuth && !initialUrlChecked.current) {
       initialUrlChecked.current = true;
@@ -48,7 +43,6 @@ const AppContent: React.FC = () => {
         if (!isAuthenticated) {
           setShowLogin(true);
         } else {
-          // Already authenticated — go straight to dashboard
           setIsAdmin(true);
         }
       }
@@ -58,9 +52,7 @@ const AppContent: React.FC = () => {
   const checkAuth = async () => {
     try {
       const response = await fetch('/api/auth/verify');
-      if (response.ok) {
-        setIsAuthenticated(true);
-      }
+      if (response.ok) setIsAuthenticated(true);
     } catch (error) {
       console.log('Not authenticated');
     } finally {
@@ -70,17 +62,12 @@ const AppContent: React.FC = () => {
 
   const handleAdminToggle = () => {
     const now = Date.now();
-
-    // Reset count if more than 1 second has passed since last click
     if (now - lastClickTime > 1000) {
       setClickCount(1);
     } else {
       setClickCount(prev => prev + 1);
     }
-
     setLastClickTime(now);
-
-    // Show login on triple click
     if (clickCount >= 2) {
       setShowLogin(true);
       setClickCount(0);
@@ -91,7 +78,6 @@ const AppContent: React.FC = () => {
     setIsAuthenticated(true);
     setShowLogin(false);
     setIsAdmin(true);
-    // Remove /admin/login from URL if it was there
     if (window.location.pathname === '/admin/login') {
       window.history.replaceState({}, '', '/');
     }
@@ -110,39 +96,39 @@ const AppContent: React.FC = () => {
 
   if (checkingAuth) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-pdi-dark-blue via-blue-900 to-pdi-red flex items-center justify-center">
-        <div className="text-white text-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white mx-auto mb-4" />
-          <p className="text-sm opacity-80">Loading...</p>
+      <div className="min-h-screen bg-pdi-surface flex items-center justify-center">
+        <div className="text-pdi-on-surface text-center">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-pdi-primary mx-auto mb-4" />
+          <p className="text-body-sm opacity-60">Loading...</p>
         </div>
       </div>
     );
   }
 
-  // Show login page if triggered
   if (showLogin && !isAuthenticated) {
     return <LoginPage onLoginSuccess={handleLoginSuccess} />;
   }
 
-  // Show admin dashboard if authenticated and admin mode is on
   if (isAdmin && isAuthenticated) {
     return <AdminDashboard onLogout={handleLogout} />;
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-pdi-surface flex flex-col">
       <Header />
-      <HeroSection />
-      <AboutSection />
-      <ServicesSection />
-      <ApproachSection />
-      {content.blogVisible && <BlogSection />}
-      {content.galleryVisible && <GallerySection />}
-      {content.partnersVisible && <PartnersSection />}
-      {content.teamVisible && <TeamSection />}
+      <main className="flex-1">
+        <HeroSection />
+        <AboutSection />
+        <ServicesSection />
+        <ApproachSection />
+        <BlogSection />
+        <GallerySection />
+        <PartnersSection />
+        <TeamSection />
+      </main>
       <ContactFooter />
 
-      {/* Invisible Admin Toggle - Triple Click (BBox) */}
+      {/* Invisible Admin Toggle */}
       <button
         onClick={handleAdminToggle}
         className="fixed bottom-4 right-4 w-12 h-12 rounded-full bg-transparent hover:bg-gray-100/10 transition-all duration-300 opacity-0 hover:opacity-20 cursor-default z-50"

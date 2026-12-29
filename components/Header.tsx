@@ -1,16 +1,19 @@
-
 import React, { useState, useEffect } from 'react';
 import { useContent } from '../ContentContext';
-import Logo from './Logo';
 
 const Header: React.FC = () => {
   const { content } = useContent();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [progress, setProgress] = useState(1);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
+      // Calculate scroll progress for the header bar
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(docHeight > 0 ? scrollTop / docHeight : 0);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
@@ -18,7 +21,6 @@ const Header: React.FC = () => {
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
-
     if (href === '#') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
@@ -28,53 +30,67 @@ const Header: React.FC = () => {
         targetElement.scrollIntoView({ behavior: 'smooth' });
       }
     }
-
-    if (isMenuOpen) {
-      setIsMenuOpen(false);
-    }
+    if (isMenuOpen) setIsMenuOpen(false);
   };
 
-
   return (
-    <header className={`sticky top-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white/95 shadow-md backdrop-blur-sm' : 'bg-transparent'}`}>
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          <a href="#" onClick={(e) => handleNavClick(e, '#')} className="flex-shrink-0">
-            <Logo
+    <header className="bg-pdi-surface-container-lowest sticky top-0 z-30">
+      <div className="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        {/* Logo */}
+        <a href="#top" onClick={(e) => handleNavClick(e, '#')} className="inline-flex items-baseline gap-0.5 font-display text-headline-md tracking-tight">
+          {content.branding.logoTop ? (
+            <img
               src={content.branding.logoTop}
-              className={`h-auto w-auto object-contain transition-all duration-300`}
-              style={{ maxHeight: `${content.branding.logoTopSize || 64}px`, maxWidth: `${content.branding.logoTopSize || 64}px` }}
+              alt="PDIA"
+              className="h-auto w-auto object-contain"
+              style={{ maxHeight: `${content.branding.logoTopSize || 48}px`, maxWidth: `${content.branding.logoTopSize || 48}px` }}
             />
-          </a>
-          <nav className="hidden md:flex space-x-8">
-            {content.navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
-                className="text-base font-medium text-pdi-dark-blue hover:text-pdi-red transition-colors"
-              >
-                {link.name}
-              </a>
-            ))}
-          </nav>
+          ) : (
+            <>
+              <span className="text-pdi-on-surface">P</span>
+              <span className="text-pdi-primary-container italic">DiA</span>
+            </>
+          )}
+        </a>
 
-          <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-2 rounded-md text-pdi-dark-blue"
-          >
-            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              {isMenuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
-          </button>
-        </div>
+        {/* Desktop Nav */}
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-gutter-xl">
+          {content.navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              onClick={(e) => handleNavClick(e, link.href)}
+              className="font-label text-label-lg text-pdi-on-surface hover:text-pdi-primary transition-colors duration-state-change ease-state-change"
+            >
+              {link.name}
+            </a>
+          ))}
+        </nav>
 
-        {isMenuOpen && (
-          <div className="md:hidden py-4 border-t border-gray-200">
+        {/* Mobile Hamburger */}
+        <button
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          className="md:hidden p-2 rounded-md text-pdi-on-surface"
+          aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+        >
+          <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+            {isMenuOpen ? 'close' : 'menu'}
+          </span>
+        </button>
+      </div>
+
+      {/* Scroll Progress Bar */}
+      <div className="h-1 w-full bg-pdi-outline-variant/25 overflow-hidden" aria-hidden="true">
+        <div
+          className="h-full w-full bg-pdi-primary-container origin-left transition-transform duration-150 ease-linear"
+          style={{ transform: `scaleX(${progress})` }}
+        />
+      </div>
+
+      {/* Mobile Menu */}
+      {isMenuOpen && (
+        <div className="md:hidden border-t border-pdi-outline-variant/30 bg-pdi-surface-container-lowest">
+          <div className="px-page-margin py-gutter-md space-y-gutter-sm">
             {content.navLinks.map((link) => (
               <a
                 key={link.name}
@@ -83,14 +99,14 @@ const Header: React.FC = () => {
                   handleNavClick(e, link.href);
                   setIsMenuOpen(false);
                 }}
-                className="block py-2 text-pdi-dark-blue hover:text-pdi-red transition-colors"
+                className="block py-gutter-sm font-label text-label-lg text-pdi-on-surface hover:text-pdi-primary transition-colors"
               >
                 {link.name}
               </a>
             ))}
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </header>
   );
 };

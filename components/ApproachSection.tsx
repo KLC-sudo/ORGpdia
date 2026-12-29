@@ -1,63 +1,42 @@
-
 import React from 'react';
 import { useContent } from '../ContentContext';
-import IconRenderer from './IconRenderer';
-import type { Approach } from '../types';
-
-const ApproachCard: React.FC<{ approach: Approach; isSingle: boolean }> = ({ approach, isSingle }) => {
-    if (isSingle) {
-        // Centered layout for single item: icon on top, text below
-        return (
-            <div className="flex flex-col items-center text-center max-w-2xl mx-auto">
-                <div className="bg-pdi-red/10 p-6 rounded-full mb-6">
-                    <IconRenderer iconName={approach.icon} className="w-[75px] h-[75px]" />
-                </div>
-                <h4 className="text-2xl font-bold text-pdi-dark-blue mb-4">{approach.title}</h4>
-                <p className="text-pdi-gray text-lg whitespace-pre-line leading-relaxed">{approach.description}</p>
-            </div>
-        );
-    }
-
-    // Horizontal layout for multiple items: icon on left, text on right
-    return (
-        <div className="flex items-start space-x-4">
-            <div className="flex-shrink-0 bg-pdi-red/10 p-3 rounded-full">
-                <IconRenderer iconName={approach.icon} className="w-[75px] h-[75px]" />
-            </div>
-            <div>
-                <h4 className="text-lg font-bold text-pdi-dark-blue">{approach.title}</h4>
-                <p className="text-pdi-gray mt-1 whitespace-pre-line">{approach.description}</p>
-            </div>
-        </div>
-    );
-};
-
 
 const ApproachSection: React.FC = () => {
-    const { content } = useContent();
-    const isSingleItem = content.approach.length === 1;
+  const { content } = useContent();
 
-    return (
-        <section id="approach" className="py-20 bg-pdi-light-gray scroll-mt-20">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="max-w-4xl mx-auto">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl md:text-4xl font-extrabold text-pdi-dark-blue">
-                            {content.approachTitle}
-                        </h2>
-                        <p className="mt-4 text-lg text-pdi-gray whitespace-pre-line">
-                            {content.approachSubtitle}
-                        </p>
-                    </div>
-                    <div className={isSingleItem ? "" : "grid md:grid-cols-2 gap-8"}>
-                        {content.approach.map((item, index) => (
-                            <ApproachCard key={index} approach={item} isSingle={isSingleItem} />
-                        ))}
-                    </div>
-                </div>
+  return (
+    <section id="strategic-approach" className="relative overflow-hidden">
+      {/* Subtle Background Ripples */}
+      <div className="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden" aria-hidden="true">
+        <div className="relative w-72 h-72 flex items-center justify-center translate-y-4">
+          <span className="absolute inset-0 rounded-full border border-pdi-primary-container/25 anim-strategic-ripple" />
+          <span className="absolute inset-0 rounded-full border border-pdi-primary-container/20 anim-strategic-ripple" style={{ animationDelay: '1.6s' }} />
+          <span className="absolute inset-0 rounded-full border border-pdi-outline-variant/45 anim-strategic-ripple" style={{ animationDelay: '3.2s' }} />
+          <span className="absolute w-44 h-44 rounded-full border border-dashed border-pdi-outline-variant/35" />
+          <span className="absolute w-64 h-64 rounded-full border border-pdi-outline-variant/20" />
+        </div>
+      </div>
+
+      <div className="max-w-4xl mx-auto px-page-margin py-section text-center flex flex-col items-center gap-gutter-lg relative z-10">
+        <div className="flex flex-col gap-gutter-sm">
+          <h2 className="font-headline text-headline-lg text-pdi-on-surface">{content.approachTitle}</h2>
+          <p className="font-body text-body-lg text-pdi-on-surface-variant whitespace-pre-line">{content.approachSubtitle}</p>
+        </div>
+
+        {content.approach.map((item, index) => (
+          <div key={index} className="flex flex-col items-center gap-gutter-sm max-w-md">
+            <div className="w-24 h-24 rounded-full bg-pdi-surface-variant border border-pdi-outline-variant/50 shadow-sm flex items-center justify-center text-pdi-primary-container anim-strategic-pulse">
+              <span className="material-symbols-outlined text-display-md" aria-hidden="true">
+                {item.icon === 'BeakerIcon' ? 'hub' : item.icon === 'AcademicCapIcon' ? 'school' : item.icon === 'LightBulbIcon' ? 'lightbulb' : item.icon || 'hub'}
+              </span>
             </div>
-        </section>
-    );
+            <h3 className="font-headline text-title-lg text-pdi-on-surface">{item.title}</h3>
+            <p className="font-body text-body-md text-pdi-on-surface-variant text-pretty">{item.description}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
 };
 
 export default ApproachSection;
