@@ -1,8 +1,7 @@
 # PDIA — append this block to /etc/caddy/Caddyfile on the Contabo VPS, then:
 #   caddy validate --config /etc/caddy/Caddyfile && systemctl reload caddy
 #
-# Only the apex is configured: www.pdiauganda.com has no DNS record yet.
-# When a www A/CNAME is added, append ", www.pdiauganda.com" to the line below.
+# If www.pdiauganda.com DNS A/CNAME record exists, uncomment the www line or add ", www.pdiauganda.com" to the domain below.
 pdiauganda.com {
 	encode gzip
 	reverse_proxy 127.0.0.1:3200

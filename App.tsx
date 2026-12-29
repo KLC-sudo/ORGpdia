@@ -88,6 +88,17 @@ const AppContent: React.FC = () => {
     }
   };
 
+  if (checkingAuth) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-pdi-dark-blue via-blue-900 to-pdi-red flex items-center justify-center">
+        <div className="text-white text-center">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white mx-auto mb-4" />
+          <p className="text-sm opacity-80">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
   // Show login page if triggered
   if (showLogin && !isAuthenticated) {
     return <LoginPage onLoginSuccess={handleLoginSuccess} />;

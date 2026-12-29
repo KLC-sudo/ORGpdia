@@ -18,6 +18,8 @@ analytics.json
 ip-blacklist.json
 login-attempts.json
 suspicious-activity.json
+users.json
+*.bak
 uploads/
 public/uploads/
 

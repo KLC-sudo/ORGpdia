@@ -5,7 +5,21 @@ import { basename, dirname, extname, join } from 'path';
 import fs from 'fs';
 import cookieParser from 'cookie-parser';
 import { logVisitor, getAnalyticsStats } from './analytics.js';
-import { verifyPassword, generateToken, isLockedOut, recordFailedAttempt, clearLoginAttempts, requireAuth } from './auth.js';
+import {
+  verifyPassword,
+  generateToken,
+  isLockedOut,
+  recordFailedAttempt,
+  clearLoginAttempts,
+  requireAuth,
+  requireAdmin,
+  createUser,
+  deleteUser,
+  listUsers,
+  changePassword,
+  adminResetPassword,
+  getUserData
+} from './auth.js';
 import { securityMiddleware, getSuspiciousActivity, getBlacklistData, emergencyUnlock } from './security.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -240,24 +254,24 @@ app.post('/api/auth/login', express.json(), async (req, res) => {
         return res.status(429).json({ error: 'Too many failed attempts. Please try again in 15 minutes.' });
     }
 
-    const { password } = req.body;
+    const { username, password } = req.body;
 
-    if (!password) {
-        return res.status(400).json({ error: 'Password required' });
+    if (!username || !password) {
+        return res.status(400).json({ error: 'Username and password are required' });
     }
 
-    const isValid = await verifyPassword(password);
+    const user = await verifyPassword(username.toLowerCase().trim(), password);
 
-    if (!isValid) {
+    if (!user) {
         recordFailedAttempt(ip);
-        return res.status(401).json({ error: 'Invalid password' });
+        return res.status(401).json({ error: 'Invalid username or password' });
     }
 
     // Clear failed attempts on success
     clearLoginAttempts(ip);
 
     // Generate JWT token
-    const token = generateToken();
+    const token = generateToken(user);
 
     // Set secure cookie
     res.cookie('adminToken', token, {
@@ -267,7 +281,15 @@ app.post('/api/auth/login', express.json(), async (req, res) => {
         maxAge: 30 * 60 * 1000 // 30 minutes
     });
 
-    res.json({ success: true });
+    res.json({
+        success: true,
+        user: {
+            username: user.username,
+            displayName: user.displayName,
+            role: user.role,
+            mustChangePassword: user.mustChangePassword
+        }
+    });
 });
 
 // Logout
@@ -278,7 +300,78 @@ app.post('/api/auth/logout', (req, res) => {
 
 // Verify session
 app.get('/api/auth/verify', requireAuth, (req, res) => {
-    res.json({ authenticated: true });
+    res.json({
+        authenticated: true,
+        user: {
+            username: req.admin.username,
+            displayName: req.admin.displayName,
+            role: req.admin.role
+        }
+    });
+});
+
+// ─── User Management Routes (admin only) ──────────────────────────────────────
+
+// List users
+app.get('/api/users', requireAdmin, (req, res) => {
+    try {
+        const users = listUsers();
+        res.json({ users });
+    } catch (error) {
+        console.error('Error listing users:', error);
+        res.status(500).json({ error: 'Failed to list users' });
+    }
+});
+
+// Create user
+app.post('/api/users', requireAdmin, express.json(), (req, res) => {
+    try {
+        const { username, password, displayName, role } = req.body;
+        const error = createUser(username?.toLowerCase().trim(), password, displayName, role || 'editor');
+        if (error) return res.status(400).json({ error });
+        res.json({ success: true, message: `User "${username}" created` });
+    } catch (error) {
+        console.error('Error creating user:', error);
+        res.status(500).json({ error: 'Failed to create user' });
+    }
+});
+
+// Delete user
+app.delete('/api/users/:username', requireAdmin, (req, res) => {
+    try {
+        const error = deleteUser(req.params.username.toLowerCase(), req.admin.role);
+        if (error) return res.status(400).json({ error });
+        res.json({ success: true, message: `User deleted` });
+    } catch (error) {
+        console.error('Error deleting user:', error);
+        res.status(500).json({ error: 'Failed to delete user' });
+    }
+});
+
+// Admin reset another user's password
+app.post('/api/users/:username/reset-password', requireAdmin, express.json(), (req, res) => {
+    try {
+        const { newPassword } = req.body;
+        const error = adminResetPassword(req.admin.username, req.params.username.toLowerCase(), newPassword, req.admin.role);
+        if (error) return res.status(400).json({ error });
+        res.json({ success: true, message: 'Password reset. User must change on next login.' });
+    } catch (error) {
+        console.error('Error resetting password:', error);
+        res.status(500).json({ error: 'Failed to reset password' });
+    }
+});
+
+// Change own password
+app.post('/api/auth/change-password', requireAuth, express.json(), (req, res) => {
+    try {
+        const { currentPassword, newPassword } = req.body;
+        const error = changePassword(req.admin.username, currentPassword, newPassword);
+        if (error) return res.status(400).json({ error });
+        res.json({ success: true, message: 'Password changed successfully' });
+    } catch (error) {
+        console.error('Error changing password:', error);
+        res.status(500).json({ error: 'Failed to change password' });
+    }
 });
 
 // Analytics Stats Endpoint (protected)
