@@ -5,15 +5,10 @@ const Header: React.FC = () => {
   const { content } = useContent();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [progress, setProgress] = useState(1);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
-      // Calculate scroll progress for the header bar
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(docHeight > 0 ? scrollTop / docHeight : 0);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
@@ -34,9 +29,8 @@ const Header: React.FC = () => {
   };
 
   return (
-    <header className="bg-pdi-surface-container-lowest sticky top-0 z-30">
+    <header className="bg-pdi-surface-container-lowest sticky top-0 z-30 border-b border-pdi-outline-variant/10">
       <div className="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
-        {/* Logo */}
         <a href="#top" onClick={(e) => handleNavClick(e, '#')} className="inline-flex items-baseline gap-0.5 font-display text-headline-md tracking-tight">
           {content.branding.logoTop ? (
             <img
@@ -53,7 +47,6 @@ const Header: React.FC = () => {
           )}
         </a>
 
-        {/* Desktop Nav */}
         <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-gutter-xl">
           {content.navLinks.map((link) => (
             <a
@@ -67,7 +60,6 @@ const Header: React.FC = () => {
           ))}
         </nav>
 
-        {/* Mobile Hamburger */}
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           className="md:hidden p-2 rounded-md text-pdi-on-surface"
@@ -79,15 +71,6 @@ const Header: React.FC = () => {
         </button>
       </div>
 
-      {/* Scroll Progress Bar */}
-      <div className="h-1 w-full bg-pdi-outline-variant/25 overflow-hidden" aria-hidden="true">
-        <div
-          className="h-full w-full bg-pdi-primary-container origin-left transition-transform duration-150 ease-linear"
-          style={{ transform: `scaleX(${progress})` }}
-        />
-      </div>
-
-      {/* Mobile Menu */}
       {isMenuOpen && (
         <div className="md:hidden border-t border-pdi-outline-variant/30 bg-pdi-surface-container-lowest">
           <div className="px-page-margin py-gutter-md space-y-gutter-sm">
