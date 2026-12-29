@@ -12,7 +12,6 @@ ENV NODE_ENV=production
 COPY package*.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 COPY --from=build /app/dist ./dist
-COPY --from=build /app/icons ./icons/
 COPY server.js auth.js security.js analytics.js content.json ./
 EXPOSE 3000
 CMD ["node", "server.js"]
