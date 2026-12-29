@@ -1,5 +1,6 @@
 import React from 'react';
 import { useContent } from '../ContentContext';
+import IconRenderer from './IconRenderer';
 
 const ApproachSection: React.FC = () => {
   const { content } = useContent();
@@ -26,12 +27,10 @@ const ApproachSection: React.FC = () => {
         {content.approach.map((item, index) => (
           <div key={index} className="flex flex-col items-center gap-gutter-sm max-w-md">
             <div className="w-24 h-24 rounded-full bg-pdi-surface-variant border border-pdi-outline-variant/50 shadow-sm flex items-center justify-center text-pdi-primary-container anim-strategic-pulse">
-              <span className="material-symbols-outlined text-display-md" aria-hidden="true">
-                {item.icon === 'BeakerIcon' ? 'hub' : item.icon === 'AcademicCapIcon' ? 'school' : item.icon === 'LightBulbIcon' ? 'lightbulb' : item.icon || 'hub'}
-              </span>
+              <IconRenderer iconName={item.icon} className="w-10 h-10" />
             </div>
             <h3 className="font-headline text-title-lg text-pdi-on-surface">{item.title}</h3>
-            <p className="font-body text-body-md text-pdi-on-surface-variant text-pretty">{item.description}</p>
+            <p className="font-body text-body-md text-pdi-on-surface-variant text-pretty whitespace-pre-line">{item.description}</p>
           </div>
         ))}
       </div>

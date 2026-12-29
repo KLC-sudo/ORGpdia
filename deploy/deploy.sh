@@ -37,7 +37,16 @@ else
     echo "   ✅ .env.production already exists"
 fi
 
-# ── 3. Clone or pull repo ──────────────────────────────────────────────────
+# ── 3. Save live data before updating ──────────────────────────────────────
+if [ -d "$APP_DIR/repo" ]; then
+    echo "⚙️  Saving live data from running container..."
+    cp "$DATA_DIR/content.json" "$APP_DIR/repo/content.json" 2>/dev/null || true
+    rm -rf "$APP_DIR/repo/uploads"
+    cp -r "$DATA_DIR/uploads" "$APP_DIR/repo/uploads" 2>/dev/null || true
+    cd "$APP_DIR/repo" && git add -A && git commit -m "chore: auto-sync live content and uploads before deploy" 2>/dev/null || true
+fi
+
+# ── 4. Clone or pull repo ──────────────────────────────────────────────────
 if [ -d "$APP_DIR/repo" ]; then
     echo "⚙️  Pulling latest code..."
     cd "$APP_DIR/repo" && git pull
@@ -47,7 +56,7 @@ else
     cd "$APP_DIR/repo" && git checkout restore/vps-deploy
 fi
 
-# ── 4. Write docker-compose.yml ────────────────────────────────────────────
+# ── 5. Write docker-compose.yml ────────────────────────────────────────────
 echo "⚙️  Writing docker-compose.yml..."
 cat > "$APP_DIR/docker-compose.yml" << 'COMPOSEEOF'
 services:
@@ -65,7 +74,7 @@ services:
       - /opt/pdia-data:/data
 COMPOSEEOF
 
-# ── 5. Build & start container ─────────────────────────────────────────────
+# ── 6. Build & start container ─────────────────────────────────────────────
 echo "⚙️  Building and starting Docker container..."
 cd "$APP_DIR"
 docker compose up -d --build
