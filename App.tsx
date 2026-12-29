@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import AboutSection from './components/AboutSection';
@@ -20,15 +20,11 @@ const AppContent: React.FC = () => {
   const [showLogin, setShowLogin] = React.useState(false);
   const [isAuthenticated, setIsAuthenticated] = React.useState(false);
   const [checkingAuth, setCheckingAuth] = React.useState(true);
+  const initialUrlChecked = useRef(false);
 
   // Check authentication status on mount
   useEffect(() => {
     checkAuth();
-
-    // Show login page if URL is /admin/login
-    if (window.location.pathname === '/admin/login') {
-      setShowLogin(true);
-    }
 
     // Add keyboard shortcut: Ctrl/Cmd + Shift + A for admin access
     const handleKeyPress = (e: KeyboardEvent) => {
@@ -43,6 +39,21 @@ const AppContent: React.FC = () => {
     window.addEventListener('keydown', handleKeyPress);
     return () => window.removeEventListener('keydown', handleKeyPress);
   }, [isAuthenticated]);
+
+  // Check URL for /admin/login after auth check completes
+  useEffect(() => {
+    if (!checkingAuth && !initialUrlChecked.current) {
+      initialUrlChecked.current = true;
+      if (window.location.pathname === '/admin/login') {
+        if (!isAuthenticated) {
+          setShowLogin(true);
+        } else {
+          // Already authenticated — go straight to dashboard
+          setIsAdmin(true);
+        }
+      }
+    }
+  }, [checkingAuth, isAuthenticated]);
 
   const checkAuth = async () => {
     try {
