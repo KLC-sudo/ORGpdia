@@ -25,6 +25,11 @@ const AppContent: React.FC = () => {
   useEffect(() => {
     checkAuth();
 
+    // Show login page if URL is /admin/login
+    if (window.location.pathname === '/admin/login') {
+      setShowLogin(true);
+    }
+
     // Add keyboard shortcut: Ctrl/Cmd + Shift + A for admin access
     const handleKeyPress = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'A') {
@@ -75,6 +80,10 @@ const AppContent: React.FC = () => {
     setIsAuthenticated(true);
     setShowLogin(false);
     setIsAdmin(true);
+    // Remove /admin/login from URL if it was there
+    if (window.location.pathname === '/admin/login') {
+      window.history.replaceState({}, '', '/');
+    }
   };
 
   const handleLogout = async () => {
