@@ -95,6 +95,7 @@ const LoginPage: React.FC<{ onLoginSuccess: () => void }> = ({ onLoginSuccess })
                                 required
                                 minLength={8}
                                 autoFocus
+                                autoComplete="new-password"
                             />
                         </div>
                         <div>
@@ -107,6 +108,7 @@ const LoginPage: React.FC<{ onLoginSuccess: () => void }> = ({ onLoginSuccess })
                                 placeholder="Repeat password"
                                 required
                                 minLength={8}
+                                autoComplete="new-password"
                             />
                         </div>
 
@@ -156,6 +158,7 @@ const LoginPage: React.FC<{ onLoginSuccess: () => void }> = ({ onLoginSuccess })
                             placeholder="Enter username"
                             required
                             autoFocus
+                            autoComplete="username"
                         />
                     </div>
                     <div>
@@ -170,6 +173,7 @@ const LoginPage: React.FC<{ onLoginSuccess: () => void }> = ({ onLoginSuccess })
                             className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-pdi-red focus:border-pdi-red transition-all"
                             placeholder="Enter admin password"
                             required
+                            autoComplete="current-password"
                         />
                     </div>
 

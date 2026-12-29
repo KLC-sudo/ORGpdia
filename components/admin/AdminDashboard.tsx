@@ -472,18 +472,34 @@ const AdminDashboard: React.FC<{ onLogout?: () => void }> = ({ onLogout }) => {
                         {loadingAnalytics ? (
                             <p className="text-gray-500">Loading analytics data...</p>
                         ) : analytics ? (
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                <div className="bg-gray-50 p-6 rounded-xl border border-gray-200">
-                                    <p className="text-sm text-gray-500 font-medium">Total Page Views</p>
-                                    <p className="text-3xl font-bold text-pdi-dark-blue mt-2">{analytics.totalViews?.toLocaleString() || 0}</p>
+                            <div>
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                                    <div className="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                                        <p className="text-sm text-gray-500 font-medium">Total Page Views</p>
+                                        <p className="text-3xl font-bold text-pdi-dark-blue mt-2">{(analytics.totalPageViews ?? analytics.totalViews ?? 0).toLocaleString()}</p>
+                                    </div>
+                                    <div className="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                                        <p className="text-sm text-gray-500 font-medium">Unique Visitors (All Time)</p>
+                                        <p className="text-3xl font-bold text-pdi-dark-blue mt-2">{((analytics.uniqueVisitors?.allTime ?? analytics.uniqueVisitors ?? 0)).toLocaleString()}</p>
+                                    </div>
+                                    <div className="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                                        <p className="text-sm text-gray-500 font-medium">Today</p>
+                                        <p className="text-3xl font-bold text-pdi-dark-blue mt-2">{((analytics.pageViews?.today ?? analytics.todayViews ?? 0)).toLocaleString()}</p>
+                                    </div>
                                 </div>
-                                <div className="bg-gray-50 p-6 rounded-xl border border-gray-200">
-                                    <p className="text-sm text-gray-500 font-medium">Unique Visitors</p>
-                                    <p className="text-3xl font-bold text-pdi-dark-blue mt-2">{analytics.uniqueVisitors?.toLocaleString() || 0}</p>
-                                </div>
-                                <div className="bg-gray-50 p-6 rounded-xl border border-gray-200">
-                                    <p className="text-sm text-gray-500 font-medium">Today</p>
-                                    <p className="text-3xl font-bold text-pdi-dark-blue mt-2">{analytics.todayViews?.toLocaleString() || 0}</p>
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    <div className="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                                        <p className="text-sm text-gray-500 font-medium">Unique Today</p>
+                                        <p className="text-3xl font-bold text-pdi-dark-blue mt-2">{((analytics.uniqueVisitors?.today ?? 0)).toLocaleString()}</p>
+                                    </div>
+                                    <div className="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                                        <p className="text-sm text-gray-500 font-medium">This Week</p>
+                                        <p className="text-3xl font-bold text-pdi-dark-blue mt-2">{((analytics.pageViews?.week ?? 0)).toLocaleString()}</p>
+                                    </div>
+                                    <div className="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                                        <p className="text-sm text-gray-500 font-medium">This Month</p>
+                                        <p className="text-3xl font-bold text-pdi-dark-blue mt-2">{((analytics.pageViews?.month ?? 0)).toLocaleString()}</p>
+                                    </div>
                                 </div>
                             </div>
                         ) : (
