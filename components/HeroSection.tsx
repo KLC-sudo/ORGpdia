@@ -113,7 +113,7 @@ const HeroSection: React.FC = () => {
   };
 
   return (
-    <section id="rolling-hero" className="bg-pdi-surface-container-lowest border-b border-pdi-outline-variant/40 relative overflow-hidden">
+    <section id="rolling-hero" className="bg-pdi-surface-container-lowest border-b border-pdi-outline-variant/40 relative overflow-hidden min-h-screen">
       {/* Background Patterns Slideshow — cycles through each service index */}
       {backgroundPatterns.map((PatternComponent, index) => (
         <div
